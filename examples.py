@@ -1,11 +1,11 @@
 '''
 Example calculations for the simple DFT code, including H, He, and H2.
 References for the DFT++ formulation: https://doi.org/10.1016/s0010-4655(00)00072-2
+Source code annotations are references to my master thesis: dx.doi.org/10.13140/RG.2.2.27958.42568/1
 '''
 import numpy as np
 
-from atoms import Atoms
-from scf import Hamiltonian
+from simpledft import Atoms, Hamiltonian
 
 
 def main(atoms, Nit=1001):
