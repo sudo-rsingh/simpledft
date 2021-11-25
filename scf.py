@@ -4,7 +4,7 @@ from scipy.linalg import sqrtm
 from utils import diagprod
 from exc import lda_slater_x, lda_vwn_c
 from operators import PWBasis
-from ewald import get_Eewald
+from energies import get_Ecoul, get_Eewald, get_Een, get_Exc, get_T
 
 
 def coulomb_pot(atoms, op):
@@ -114,44 +114,6 @@ def get_Eel(atoms, op, W, Vreciproc, Y, n, phi):
     Exc = get_Exc(op, n)
     Ecoul = get_Ecoul(op, n, phi)
     return np.real(T + Een + Exc + Ecoul)
-
-
-def get_T(atoms, op, W):
-    '''
-        Calculate the kinetic energy T.
-        Latex: Eq. 2.37
-    '''
-    F = np.diag(atoms.f)
-    T = -0.5 * np.trace(F @ (W.conj().T @ op.L(W)))
-    return T
-
-
-def get_Een(Vreciproc, n):
-    '''
-       Calculate the electron-ion interaction Een.
-       Latex: Eq. 2.38
-    '''
-    Een = Vreciproc.conj().T @ n
-    return Een
-
-
-def get_Exc(op, n):
-    '''
-        Calculate the exchange correlation energy Exc.
-        Latex: Eq. 2.39
-    '''
-    exc = lda_slater_x(n)[0] + lda_vwn_c(n)[0]
-    Exc = n.conj().T @ op.Jdag(op.O(op.J(exc)))
-    return Exc
-
-
-def get_Ecoul(op, n, phi):
-    '''
-        Caclulate the Coloumb interaction energy Ecoul.
-        Latex: Eq. 2.40 + Eq. 2.41 (as in Eq. 2.49)
-    '''
-    Ecoul = 0.5 * n.conj().T @ op.Jdag(op.O(phi))
-    return Ecoul
 
 
 def get_grad(atoms, op, W, H):
