@@ -3,10 +3,11 @@
 A simple density-functional theory (DFT) code 
 
 It is implemented following the Prof. Thomas Arias lectures 
-and proposed DFT++ pragmas. 
+and proposed [DFT++ pragmas](https://arxiv.org/abs/cond-mat/9909130). 
 
 The simple-dft is the minimalistic protopye for the eminus code,   
-which was used in the Master thesis of Wanja Timm Schulze (wangenau@protonmail.com)    
+which was used in the [Master thesis](https://www.researchgate.net/publication/356537762_Domain-averaged_Fermi_holes_A_self-interaction_correction_perspective) of
+Wanja Timm Schulze (wangenau@protonmail.com)
 to explain theory and development in a very compact way. 
 
 | Simple-DFT | Description |
@@ -50,3 +51,6 @@ python3 examples.py
 | scf.py | Self-consistent field (SCF) | 
 | utils.py | Additional functionality | 
 | examples.py | Examples, i.e., H, He and H2 | 
+| ref_values.jl | Calculate reference values (PWDFT.jl) |
+
+# 
