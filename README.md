@@ -1,14 +1,3 @@
-# Simple DFT code
-
-This Python code can reproduce the results seen at the end of Chap. 4.
-The packages numpy and scipy are required. On can use the following command to install them
-
-    pip3 install -r requirements.txt
-
-The examples.py script can be executed under any Python 3 version with
-
-    python3 examples.py
-    
 # simple-dft
 
 A simple density-functional theory (DFT) code 
@@ -37,7 +26,7 @@ If you have not already installed them,
 please see the following way to install them.   
 
 ```bash 
-pip install numpy scipy 
+pip3 install -r requirements.txt
 ```
 
 # Examples 
