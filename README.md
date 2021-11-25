@@ -1,4 +1,4 @@
-# simple-dft
+# SimpleDFT
 
 A simple density-functional theory (DFT) code 
 
@@ -6,7 +6,7 @@ It is implemented following the Prof. Thomas Arias lectures
 and proposed DFT++ pragmas. 
 
 The simple-dft is the minimalistic protopye for the eminus code,   
-which was used in the Master thesis of Wanja Tim Schulze    
+which was used in the Master thesis of Wanja Timm Schulze (wangenau@protonmail.com)    
 to explain theory and development in a very compact way. 
 
 | Simple-DFT | Description |
