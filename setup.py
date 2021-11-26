@@ -15,6 +15,7 @@ setup(
     license='APACHE2.0',
     packages=find_packages(),
     install_requires=['numpy', 'scipy'],
+    python_requires='>=3',
     include_package_data=True,
     zip_safe=False
 )
