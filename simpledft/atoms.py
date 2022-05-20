@@ -2,7 +2,7 @@ import numpy as np
 
 
 class Atoms:
-    '''Atoms class holding system parameters.'''
+    '''Atoms object that holds all system and cell parameters.'''
     def __init__(self, atom, X, a, ecut, Z, s, f, Ns):
         self.atom = atom
         self.X = X
@@ -12,18 +12,18 @@ class Atoms:
         self.s = s
         self.f = f
         self.Ns = Ns
+
         self.initialize()
 
     def initialize(self):
-        '''Initialize the Atoms object.'''
+        '''Initialize and build all necessary parameters.'''
         M, N = self._get_index_matrices()
-        self.R, self.Omega, self.sn, self.r = self._get_cell(M)
-        self.G, self.G2, self.G2c, self.active = self._get_G(N)
-        self.Sf = self._get_Sf()
+        self._set_cell(M)
+        self._set_G(N)
 
     def _get_index_matrices(self):
         '''
-            Generate index matrices M and N to build the real and reciprocal space sampling.
+            Build index matrices M and N to build the real and reciprocal space samplings.
             Latex: List 3.4
                    List 3.5
         '''
@@ -39,39 +39,36 @@ class Atoms:
         N = np.column_stack((n1, n2, n3))
         return M, N
 
-    def _get_cell(self, M):
+    def _set_cell(self, M):
         '''
-            Build the unit cell R and create the respective sampling r.
+            Build the unit cell and create the respective sampling.
             Latex: Eq. 3.3
                    List. 3.3
                    Eq. 3.5
                    List. 3.3
         '''
         R = self.a * np.eye(3)
-        Omega = np.linalg.det(R)
-        sn = np.prod(self.s)
-        r = M @ np.linalg.inv(np.diag(self.s)) @ R.T
-        return R, Omega, sn, r
+        self.R = R
+        self.Omega = np.abs(np.linalg.det(R))
+        self.r = M @ np.linalg.inv(np.diag(self.s)) @ R.T
+        return
 
-    def _get_G(self, N):
+    def _set_G(self, N):
         '''
-            Sample the G-vectors, build squared magnitudes G2, and calculate the active space.
+            Build G-vectors, build squared magnitudes G2, and generate the active space.
             Latex: Eq. 3.8
                    List. 3.5
                    List. 3.6
                    List. 3.7
-        '''
-        G = 2 * np.pi * N @ np.linalg.inv(self.R)
-        G2 = np.sum(G**2, axis=1)
-        active = np.nonzero(G2 <= 2 * self.ecut)
-        G2c = G2[active]
-        return G, G2, G2c, active
-
-    def _get_Sf(self):
-        '''
-            Calculate the structure factor Sf.
-            Latex: Eq. 3.9
+                   Eq. 3.9
                    List. 3.8
         '''
-        Sf = np.sum(np.exp(-1j * self.G @ self.X.T), axis=1)
-        return Sf
+        G = 2 * np.pi * N @ np.linalg.inv(self.R)
+        self.G = G
+        G2 = np.sum(G**2, axis=1)
+        self.G2 = G2
+        active = np.nonzero(G2 <= 2 * self.ecut)
+        self.active = active
+        self.G2c = G2[active]
+        self.Sf = np.sum(np.exp(-1j * self.G @ self.X.conj().T), axis=1)
+        return
