@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.special import erfc
 
-from .exc import lda_slater_x, lda_vwn_c
+from .xc import lda_slater_x, lda_vwn_c
 
 
 def get_T(atoms, op, W):

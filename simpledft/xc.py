@@ -3,23 +3,22 @@ import numpy as np
 
 def lda_slater_x(n, alpha=2 / 3):
     '''
-        LDA exchange functional.
+        Slater exchange functional (spin-paired).
         Latex: Eq. 2.11
     '''
     third = 1 / 3
-    p43 = 4 / 3
     pi34 = (3 / (4 * np.pi))**third
     f = -9 / 8 * (3 / (2 * np.pi))**(2 / 3)
     rs = pi34 / n**third
 
     ex = f * alpha / rs
-    vx = p43 * f * alpha / rs
+    vx = 4 / 3 * ex
     return ex, vx
 
 
 def lda_vwn_c(n):
     '''
-        VWN correlation functional.
+        Vosko, Wilk, and Nusair parametrization of the correlation functional (spin-paired).
         Latex: Eq. 2.12 ff.
     '''
     third = 1 / 3
@@ -38,6 +37,7 @@ def lda_vwn_c(n):
     rs12 = np.sqrt(rs)
     fx = rs + b * rs12 + c
     qx = np.arctan(q / (2 * rs12 + b))
+
     ec = a * (np.log(rs / fx) + f1 * qx - f2 * (np.log((rs12 - x0)**2 / fx) + f3 * qx))
 
     tx = 2 * rs12 + b

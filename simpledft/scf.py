@@ -2,7 +2,7 @@ import numpy as np
 from scipy.linalg import sqrtm
 
 from .utils import diagprod
-from .exc import lda_slater_x, lda_vwn_c
+from .xc import lda_slater_x, lda_vwn_c
 from .operators import PWBasis
 from .energies import get_Ecoul, get_Eewald, get_Een, get_Exc, get_T
 
