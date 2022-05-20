@@ -4,7 +4,7 @@ from scipy.linalg import sqrtm
 from .utils import diagprod
 from .xc import lda_slater_x, lda_vwn_c
 from .operators import PWBasis
-from .energies import get_Ecoul, get_Eewald, get_Een, get_Exc, get_T
+from .energies import get_Ecoul, get_Eewald, get_Een, get_Exc, get_Ekin
 
 
 def coulomb_pot(atoms, op):
@@ -89,7 +89,7 @@ def get_n(atoms, op, Y):
         Latex: Eq. 2.36
                List. 3.23
     '''
-    n = np.zeros((atoms.sn, 1))
+    n = np.zeros((np.prod(atoms.s), 1))
     for i in range(Y.shape[1]):
         psi = op.I(Y[:, i])
         n += atoms.f[i] * np.real(psi.conj() * psi)
