@@ -10,37 +10,30 @@ class PWBasis:
         self.atoms = atoms
 
     def O(self, W):
-        '''The overlap operator O.'''
-        return O(self.atoms, W.T).T
+        return O(self.atoms, W)
 
     def L(self, W):
-        '''The Laplace operator L.'''
-        return L(self.atoms, W.T).T
+        return L(self.atoms, W)
 
     def Linv(self, W):
-        '''The inverse Laplace operator Linv.'''
-        return Linv(self.atoms, W.T).T
+        return Linv(self.atoms, W)
 
     def I(self, W):
-        '''The forward transformation operator I.'''
-        return I(self.atoms, W.T).T
+        return I(self.atoms, W)
 
     def J(self, W):
-        '''The backward transformation operator J.'''
-        return J(self.atoms, W.T).T
+        return J(self.atoms, W)
 
     def Idag(self, W):
-        '''The Hermitian conjugate forward transformation operator Idag.'''
-        return Idag(self.atoms, W.T).T
+        return Idag(self.atoms, W)
 
     def Jdag(self, W):
-        '''The Hermitian conjugate backward transformation operator Jdag.'''
-        return Jdag(self.atoms, W.T).T
+        return Jdag(self.atoms, W)
 
 
 def O(atoms, W):
     '''
-        The overlap operator O.
+        Overlap operator.
         Latex: List. 3.9
     '''
     return atoms.Omega * W
@@ -48,101 +41,93 @@ def O(atoms, W):
 
 def L(atoms, W):
     '''
-        The Laplace operator L.
+        Laplacian operator.
         Latex: Eq. 3.10
                List. 3.11
     '''
-    if W.shape[1] == len(atoms.G2c):
-        return -atoms.Omega * atoms.G2c * W
+    if len(W) == len(atoms.G2c):
+        G2 = atoms.G2c[:, None]
     else:
-        return -atoms.Omega * atoms.G2 * W
+        G2 = atoms.G2[:, None]
+    return -atoms.Omega * G2 * W
 
 
 def Linv(atoms, W):
     '''
-        The inverse Laplace operator Linv.
+        Inverse Laplacian operator.
         Latex: List. 3.12
     '''
-    out = np.zeros_like(W, dtype=complex)
-    if W.ndim == 1:
-        out[1:] = W[1:] / atoms.G2[1:] / (-atoms.Omega)
-    else:
-        for i in range(len(W)):
-            out[i][1:] = W[i][1:] / atoms.G2[1:] / (-atoms.Omega)
+    out = np.empty_like(W, dtype=complex)
+    with np.errstate(divide='ignore', invalid='ignore'):
+        if W.ndim == 1:
+            out = W / atoms.G2 / -atoms.Omega
+            out[0] = 0
+        else:
+            G2 = atoms.G2[:, None]
+            out = W / G2 / -atoms.Omega
+            out[0, :] = 0
     return out
 
 
 def I(atoms, W):
     '''
-        The forward transformation operator I.
+        Backwards transformation from reciprocal space to real-space.
         Latex: Eq. 3.11
                List. 3.13
     '''
-    if W.ndim == 1:
-        W = np.array([W])
-    if np.size(W, 1) == atoms.sn:
-        Finv = np.empty_like(W, dtype=complex)
-        for i in range(W.shape[0]):
-            tmp = np.reshape(W[i], atoms.s, order='F')
-            Finv[i] = np.fft.ifftn(tmp).flatten(order='F')
+    n = np.prod(atoms.s)
+    if len(W) == len(atoms.G2):
+        Wfft = W
     else:
-        Finv = np.empty((W.shape[0], atoms.sn), dtype=complex)
-        for i in range(W.shape[0]):
-            full = np.zeros(atoms.sn, dtype=complex)
-            full[atoms.active] = W[i]
-            full = np.reshape(full, atoms.s, order='F')
-            Finv[i] = np.fft.ifftn(full).flatten(order='F')
-    return atoms.sn * Finv
+        if W.ndim == 1:
+            Wfft = np.zeros(n, dtype=complex)
+        else:
+            Wfft = np.zeros((n, atoms.Ns), dtype=complex)
+        Wfft[atoms.active] = W
+
+    if W.ndim == 1:
+        Wfft = Wfft.reshape(atoms.s)
+        Finv = np.fft.ifftn(Wfft).ravel()
+    else:
+        Wfft = Wfft.reshape(np.append(atoms.s, atoms.Ns))
+        Finv = np.fft.ifftn(Wfft, axes=(0, 1, 2)).reshape((n, atoms.Ns))
+    return Finv * n
 
 
 def J(atoms, W):
     '''
-        The backward transformation operator J.
+        Forward transformation from real-space to reciprocal space.
         Latex: Eq. 3.12
                List. 3.14
     '''
+    n = np.prod(atoms.s)
     if W.ndim == 1:
-        tmp = np.reshape(W, atoms.s, order='F')
-        F = np.fft.fftn(tmp).flatten(order='F')
+        Wfft = W.reshape(atoms.s)
+        F = np.fft.fftn(Wfft).ravel()
     else:
-        F = np.empty_like(W, dtype=complex)
-        for i in range(W.shape[0]):
-            tmp = np.reshape(W[i], atoms.s, order='F')
-            F[i] = np.fft.fftn(tmp).flatten(order='F')
-    return 1 / atoms.sn * F
+        Wfft = W.reshape(np.append(atoms.s, atoms.Ns))
+        F = np.fft.fftn(Wfft, axes=(0, 1, 2)).reshape((n, atoms.Ns))
+    return F / n
 
 
 def Idag(atoms, W):
     '''
-        The Hermitian conjugate forward transformation operator Idag.
+        Conjugated backwards transformation from real-space to reciprocal space.
         Latex: Eq. 3.13
                List. 3.15
     '''
-    if W.ndim == 1:
-        tmp = np.reshape(W, atoms.s, order='F')
-        full = np.fft.fftn(tmp).flatten(order='F')
-        F = full[atoms.active]
-    else:
-        F = np.empty((np.size(W, 0), len(atoms.active[0])), dtype=complex)
-        for i in range(len(W)):
-            tmp = np.reshape(W[i], atoms.s, order='F')
-            full = np.fft.fftn(tmp).flatten(order='F')
-            F[i] = full[atoms.active]
-    return F
+    n = np.prod(atoms.s)
+    F = J(atoms, W, full)
+    F = F[atoms.active]
+    return F * n
 
 
 def Jdag(atoms, W):
     '''
-        The Hermitian conjugate backward transformation operator Jdag.
+        Conjugated forward transformation from reciprocal space to real-space.
         Latex: Eq. 3.14
                List. 3.16
     '''
-    if W.ndim == 1:
-        tmp = np.reshape(W, atoms.s, order='F')
-        Finv = np.fft.ifftn(tmp).flatten(order='F')
-    else:
-        Finv = np.empty_like(W, dtype=complex)
-        for i in range(len(W)):
-            tmp = np.reshape(W[i], atoms.s, order='F')
-            Finv[i] = np.fft.ifftn(tmp).flatten(order='F')
-    return Finv
+    n = np.prod(atoms.s)
+    Finv = I(atoms, W)
+    return Finv / n
