@@ -20,7 +20,6 @@ setup(
     zip_safe=False,
     python_requires='>=3',
     project_urls={
-        'Source': 'https://gitlab.com/nextdft/simpledft',
         'Bug Tracker': 'https://gitlab.com/nextdft/simpledft/-/issues'
     }
 )
