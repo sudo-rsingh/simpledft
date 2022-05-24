@@ -19,33 +19,20 @@ to explain theory and development in a very compact way.
 | DFT | Restricted Kohn-Sham (RKS) |
 | Scope | Atoms, molecules in a box, Gamma-point solids |
 
-# Installation 
+# Installation
 The SimpleDFT code only uses standard scientific
 Python packages, i.e., NumPy and SciPy.
 To install the package use
 
-```bash 
+```bash
 pip3 install simpledft
 ```
 
-# Examples 
+# Examples
 You can run the examples, i.e.,
 the H atom, He atom, and H2 molecule
 with the following command.
 
-```bash 
+```bash
 python3 examples.py
 ```
-
-# Files
-| File | Description |
-| ---- | ----------- |
-| atoms.py | Atoms object, principal input |
-| operators.py | DFT++ operators |
-| exc.py | Exchange-correlation functional |
-| enegies.py | Energy contributions calculation |
-| scf.py | Self-consistent field (SCF) |
-| utils.py | Additional functionality |
-| examples.py | Examples, i.e., H, He and H2 |
-| ref_values.jl | Calculate reference values (PWDFT.jl) |
-
