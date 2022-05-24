@@ -1,4 +1,4 @@
-from math import erfc
+import math
 
 import numpy as np
 
@@ -99,7 +99,7 @@ def get_Eewald(atoms, gcut=2, gamma=1e-8):
                         if (ia != ja) or ((abs(i) + abs(j) + abs(k)) != 0):
                             T = i * t1 + j * t2 + k * t3
                             rmag = np.sqrt(np.sum((dX - T)**2))
-                            Eewald += 0.5 * ZiZj * erfc(rmag * nu) / rmag
+                            Eewald += 0.5 * ZiZj * math.erfc(rmag * nu) / rmag
 
     mmm1 = np.rint(gcut / g1m + 1.5)
     mmm2 = np.rint(gcut / g2m + 1.5)

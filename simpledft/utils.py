@@ -8,6 +8,6 @@ def diagprod(a, B):
 
 
 def sqrtm(A):
-    '''Calculate the matrix square root.'''
+    '''Calculate the matrix square root of A.'''
     evals, evecs = np.linalg.eig(A)
     return evecs @ np.diag(np.sqrt(evals)) @ np.linalg.inv(evecs)
