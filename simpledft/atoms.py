@@ -12,7 +12,6 @@ class Atoms:
         self.s = s
         self.f = f
         self.Ns = Ns
-
         self.initialize()
 
     def initialize(self):

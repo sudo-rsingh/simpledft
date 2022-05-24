@@ -15,10 +15,10 @@ class SCF:
         self.pot = potential(self.atoms, self.op)
         self._init_W()
 
-    def run(self, Nit=300, beta=1e-5, etol=1e-6):
-        '''Self-consistent field (SCF) using a steepest descent algorithm.'''
+    def run(self, Nit=1001, beta=1e-5, etol=1e-6):
+        '''Run the self-consistent field (SCF) calculation.'''
         self.Eewald = get_Eewald(self.atoms)
-        self.Etot = sd(self, Nit=Nit, beta=beta, etol=etol)
+        self.Etot = sd(self, Nit, beta, etol)
         return self.Etot
 
     def _init_W(self, seed=1234):

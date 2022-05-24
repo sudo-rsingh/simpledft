@@ -8,8 +8,8 @@ import numpy as np
 from simpledft import Atoms, SCF
 
 
-def main(atoms, Nit=1001):
-    etot = SCF(atoms).run(Nit)
+def main(atoms):
+    etot = SCF(atoms).run()
     print('Etot({}) = {:.6f} Eh'.format(atoms.atom, etot))
     return
 
