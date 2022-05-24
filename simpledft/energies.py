@@ -7,14 +7,14 @@ from .xc import lda_slater_x, lda_vwn_c
 
 def get_E(scf):
     '''
-        Calculate all electronic energy contributions.
+        Calculate energy contributions.
         Latex: Eq. 2.49
     '''
     Ekin = get_Ekin(scf.atoms, scf.op, scf.Y)
     Ecoul = get_Ecoul(scf.op, scf.n, scf.phi)
     Exc = get_Exc(scf.op, scf.n, scf.exc)
     Een = get_Een(scf.n, scf.pot)
-    return Ekin + Ecoul + Exc + Een
+    return Ekin + Ecoul + Exc + Een + scf.Eewald
 
 
 def get_Ekin(atoms, op, W):

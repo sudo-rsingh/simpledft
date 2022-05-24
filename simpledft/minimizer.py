@@ -10,7 +10,7 @@ def scf_step(scf):
     scf.phi = solve_poisson(scf.atoms, scf.op, scf.n)
     scf.exc = lda_slater_x(scf.n)[0] + lda_vwn_c(scf.n)[0]
     scf.vxc = lda_slater_x(scf.n)[1] + lda_vwn_c(scf.n)[1]
-    return get_E(scf) + scf.Eewald
+    return get_E(scf)
 
 
 def sd(scf, Nit, beta=1e-5, etol=1e-6):
