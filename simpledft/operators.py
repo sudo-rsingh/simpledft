@@ -2,10 +2,6 @@ import numpy as np
 
 
 class PWBasis:
-    '''
-        Operator class with basis set dependend operators.
-        Basis set: Plane waves (PW)
-    '''
     def __init__(self, atoms):
         self.atoms = atoms
 

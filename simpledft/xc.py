@@ -18,7 +18,7 @@ def lda_slater_x(n, alpha=2 / 3):
 
 def lda_vwn_c(n):
     '''
-        Vosko, Wilk, and Nusair parametrization of the correlation functional (spin-paired).
+        Vosko-Wilk-Nusair parametrization of the correlation functional (spin-paired).
         Latex: Eq. 2.12 ff.
     '''
     third = 1 / 3

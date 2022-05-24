@@ -33,7 +33,7 @@ def orth(atoms, op, W):
 
 def get_grad(atoms, op, W, Y, n, phi, vxc, Vreciproc):
     '''
-        Calculate gradient.
+        Calculate the energy gradient with respect to W.
         Latex: Eq. 2.43
                List. 3.24
     '''

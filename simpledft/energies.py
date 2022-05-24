@@ -12,8 +12,8 @@ def get_E(scf):
     '''
     Ekin = get_Ekin(scf.atoms, scf.op, scf.Y)
     Ecoul = get_Ecoul(scf.op, scf.n, scf.phi)
-    Exc = get_Exc(scf.op, scf.n)
-    Een = get_Een(scf.pot, scf.n)
+    Exc = get_Exc(scf.op, scf.n, scf.exc)
+    Een = get_Een(scf.n, scf.pot)
     return Ekin + Ecoul + Exc + Een
 
 
@@ -36,17 +36,16 @@ def get_Ecoul(op, n, phi):
     return np.real(Ecoul)
 
 
-def get_Exc(op, n):
+def get_Exc(op, n, exc):
     '''
         Calculate the exchange-correlation energy.
         Latex: Eq. 2.39
     '''
-    exc = lda_slater_x(n)[0] + lda_vwn_c(n)[0]
     Exc = n.conj().T @ op.Jdag(op.O(op.J(exc)))
     return np.real(Exc)
 
 
-def get_Een(Vreciproc, n):
+def get_Een(n, Vreciproc):
     '''
        Calculate the electron-ion interaction.
        Latex: Eq. 2.38
