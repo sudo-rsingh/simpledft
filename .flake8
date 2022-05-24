@@ -1,4 +1,10 @@
 [flake8]
-max-line-length = 170
-max-doc-length  = 170
-ignore = E741, E743
+max-line-length = 100
+max-doc-length  = 100
+
+ignore = E741, E743, \  # Ambiguous variable names and function definitions
+         W504, \        # Line break after binary operator
+         D              # Docstring warnings
+
+# Ignore line length in examples
+per-file-ignores = examples.py:E501
