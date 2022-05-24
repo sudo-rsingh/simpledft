@@ -9,10 +9,10 @@ from .potentials import coulomb
 
 class SCF:
     '''SCF function to handle direct minimizations.'''
-    def __init__(self, atoms, basis=PWBasis, potential=coulomb):
+    def __init__(self, atoms):
         self.atoms = atoms
-        self.op = basis(atoms)
-        self.pot = potential(self.atoms, self.op)
+        self.op = PWBasis(atoms)
+        self.pot = coulomb(self.atoms, self.op)
         self._init_W()
 
     def run(self, Nit=1001, beta=1e-5, etol=1e-6):

@@ -2,8 +2,6 @@ from math import erfc
 
 import numpy as np
 
-from .xc import lda_slater_x, lda_vwn_c
-
 
 def get_E(scf):
     '''

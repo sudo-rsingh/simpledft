@@ -21,14 +21,14 @@ def sd(scf, Nit, beta=1e-5, etol=1e-6):
                Fig. 3.2
     '''
     Elist = []
+
     for i in range(Nit):
         E = scf_step(scf)
         Elist.append(E)
         print('Nit: {}  \tEtot: {:.6f} Eh'.format(i + 1, E), end='\r')
-        if i > 1:
-            if abs(Elist[i - 1] - Elist[i]) < etol:
-                print('\nSCF converged.')
-                return E
+        if i > 1 and abs(Elist[i - 1] - Elist[i]) < etol:
+            print('\nSCF converged.')
+            return E
         g = get_grad(scf.atoms, scf.op, scf.W, scf.Y, scf.n, scf.phi, scf.vxc, scf.pot)
         scf.W = scf.W - beta * g
     print('\nSCF not converged!')
