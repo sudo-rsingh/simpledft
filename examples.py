@@ -4,6 +4,7 @@ References for the DFT++ formulation: https://doi.org/10.1016/s0010-4655(00)0007
 Source code annotations are references to my master thesis: dx.doi.org/10.13140/RG.2.2.27958.42568/1
 '''
 import numpy as np
+
 from simpledft import Atoms, SCF
 
 
