@@ -1,5 +1,5 @@
 from .atoms import Atoms
-from .scf import Hamiltonian
+from .scf import SCF
 
-__all__ = ['Atoms', 'Hamiltonian']
+__all__ = ['Atoms', 'SCF']
 __version__ = '1.0'

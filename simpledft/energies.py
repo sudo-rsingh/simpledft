@@ -1,7 +1,20 @@
+from math import erfc
+
 import numpy as np
-from scipy.special import erfc
 
 from .xc import lda_slater_x, lda_vwn_c
+
+
+def get_E(scf):
+    '''
+        Calculate all electronic energy contributions.
+        Latex: Eq. 2.49
+    '''
+    Ekin = get_Ekin(scf.atoms, scf.op, scf.Y)
+    Ecoul = get_Ecoul(scf.op, scf.n, scf.phi)
+    Exc = get_Exc(scf.op, scf.n)
+    Een = get_Een(scf.pot, scf.n)
+    return Ekin + Ecoul + Exc + Een
 
 
 def get_Ekin(atoms, op, W):
