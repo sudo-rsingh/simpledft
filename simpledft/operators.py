@@ -117,7 +117,7 @@ def Idag(atoms, W):
                List. 3.15
     '''
     n = np.prod(atoms.s)
-    F = J(atoms, W, full)
+    F = J(atoms, W)
     F = F[atoms.active]
     return F * n
 
