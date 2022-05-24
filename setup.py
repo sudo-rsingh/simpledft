@@ -14,7 +14,7 @@ setup(
     url='https://gitlab.com/nextdft/simpledft',
     packages=find_packages(),
     license='APACHE2.0',
-    install_requires=['numpy', 'scipy'],
+    install_requires=['numpy'],
     keywords=['NextDFT'],
     include_package_data=True,
     zip_safe=False,

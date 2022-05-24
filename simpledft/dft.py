@@ -1,7 +1,6 @@
 import numpy as np
-from scipy.linalg import sqrtm
 
-from .utils import diagprod
+from .utils import diagprod, sqrtm
 
 
 def solve_poisson(atoms, op, n):
