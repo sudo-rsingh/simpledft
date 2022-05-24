@@ -4,12 +4,11 @@ References for the DFT++ formulation: https://doi.org/10.1016/s0010-4655(00)0007
 Source code annotations are references to my master thesis: dx.doi.org/10.13140/RG.2.2.27958.42568/1
 '''
 import numpy as np
-
-from simpledft import Atoms, Hamiltonian
+from simpledft import Atoms, SCF
 
 
 def main(atoms, Nit=1001):
-    etot = Hamiltonian(atoms).scf(Nit)
+    etot = SCF(atoms).run(Nit)
     print('Etot({}) = {:.6f} Eh'.format(atoms.atom, etot))
     return
 
