@@ -2,6 +2,7 @@ import numpy as np
 
 
 class PWBasis:
+    '''Basis-set dependent operators for plane waves (PW).'''
     def __init__(self, atoms):
         self.atoms = atoms
 
