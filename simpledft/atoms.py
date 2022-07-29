@@ -46,6 +46,7 @@ class Atoms:
                    Eq. 3.5
                    List. 3.3
         '''
+        self.Natoms = len(self.atom)
         R = self.a * np.eye(3)
         self.R = R
         self.Omega = np.abs(np.linalg.det(R))

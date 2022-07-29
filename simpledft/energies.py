@@ -57,8 +57,6 @@ def get_Eewald(atoms, gcut=2, gamma=1e-8):
         Calculate the Ewald energy.
         Latex: Eq. A.12 ff.
     '''
-    Natoms = len(atoms.atom)
-
     t1, t2, t3 = atoms.R
     t1m = np.sqrt(t1 @ t1)
     t2m = np.sqrt(t2 @ t2)
@@ -83,8 +81,8 @@ def get_Eewald(atoms, gcut=2, gamma=1e-8):
     mmm2 = np.rint(tmax / t2m + 1.5)
     mmm3 = np.rint(tmax / t3m + 1.5)
 
-    for ia in range(Natoms):
-        for ja in range(Natoms):
+    for ia in range(atoms.Natoms):
+        for ja in range(atoms.Natoms):
             dX = atoms.X[ia] - atoms.X[ja]
             ZiZj = atoms.Z[ia] * atoms.Z[ja]
             for i in np.arange(-mmm1, mmm1 + 1):
@@ -99,8 +97,8 @@ def get_Eewald(atoms, gcut=2, gamma=1e-8):
     mmm2 = np.rint(gcut / g2m + 1.5)
     mmm3 = np.rint(gcut / g3m + 1.5)
 
-    for ia in range(Natoms):
-        for ja in range(Natoms):
+    for ia in range(atoms.Natoms):
+        for ja in range(atoms.Natoms):
             dX = atoms.X[ia] - atoms.X[ja]
             ZiZj = atoms.Z[ia] * atoms.Z[ja]
             for i in np.arange(-mmm1, mmm1 + 1):
