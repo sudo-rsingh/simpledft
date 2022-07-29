@@ -9,7 +9,6 @@ from simpledft import Atoms, SCF
 def calculate(atoms):
     etot = SCF(atoms).run()
     print('Etot({}) = {:.6f} Eh'.format(atoms.atom, etot))
-    return
 
 
 if __name__ == '__main__':

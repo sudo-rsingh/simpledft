@@ -54,7 +54,6 @@ class Atoms:
         self.R = R
         self.Omega = np.abs(np.linalg.det(R))
         self.r = M @ np.linalg.inv(np.diag(self.s)) @ R.T
-        return
 
     def _set_G(self, N):
         '''
@@ -74,4 +73,3 @@ class Atoms:
         self.active = active
         self.G2c = G2[active]
         self.Sf = np.sum(np.exp(-1j * self.G @ self.X.conj().T), axis=1)
-        return
