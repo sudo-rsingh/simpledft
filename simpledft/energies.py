@@ -58,17 +58,13 @@ def get_Eewald(atoms, gcut=2, gamma=1e-8):
         Latex: Eq. A.12 ff.
     '''
     Natoms = len(atoms.atom)
-    X = atoms.X
-    Z = atoms.Z
-    Omega = atoms.Omega
-    R = atoms.R
 
-    t1, t2, t3 = R
+    t1, t2, t3 = atoms.R
     t1m = np.sqrt(t1 @ t1)
     t2m = np.sqrt(t2 @ t2)
     t3m = np.sqrt(t3 @ t3)
 
-    g1, g2, g3 = 2 * np.pi * np.linalg.inv(R.conj().T)
+    g1, g2, g3 = 2 * np.pi * np.linalg.inv(atoms.R.conj().T)
     g1m = np.sqrt(g1 @ g1)
     g2m = np.sqrt(g2 @ g2)
     g3m = np.sqrt(g3 @ g3)
@@ -76,23 +72,21 @@ def get_Eewald(atoms, gcut=2, gamma=1e-8):
     gexp = -np.log(gamma)
     nu = 0.5 * np.sqrt(gcut**2 / gexp)
 
-    x = np.sum(Z**2)
-    totalcharge = np.sum(Z)
+    x = np.sum(atoms.Z**2)
+    totalcharge = np.sum(atoms.Z)
 
     Eewald = -nu * x / np.sqrt(np.pi)
-    Eewald += -np.pi * totalcharge**2 / (2 * Omega * nu**2)
+    Eewald += -np.pi * totalcharge**2 / (2 * atoms.Omega * nu**2)
 
     tmax = np.sqrt(0.5 * gexp) / nu
     mmm1 = np.rint(tmax / t1m + 1.5)
     mmm2 = np.rint(tmax / t2m + 1.5)
     mmm3 = np.rint(tmax / t3m + 1.5)
 
-    dX = np.empty(3)
-    T = np.empty(3)
     for ia in range(Natoms):
         for ja in range(Natoms):
-            dX = X[ia] - X[ja]
-            ZiZj = Z[ia] * Z[ja]
+            dX = atoms.X[ia] - atoms.X[ja]
+            ZiZj = atoms.Z[ia] * atoms.Z[ja]
             for i in np.arange(-mmm1, mmm1 + 1):
                 for j in np.arange(-mmm2, mmm2 + 1):
                     for k in np.arange(-mmm3, mmm3 + 1):
@@ -105,11 +99,10 @@ def get_Eewald(atoms, gcut=2, gamma=1e-8):
     mmm2 = np.rint(gcut / g2m + 1.5)
     mmm3 = np.rint(gcut / g3m + 1.5)
 
-    G = np.empty(3)
     for ia in range(Natoms):
         for ja in range(Natoms):
-            dX = X[ia] - X[ja]
-            ZiZj = Z[ia] * Z[ja]
+            dX = atoms.X[ia] - atoms.X[ja]
+            ZiZj = atoms.Z[ia] * atoms.Z[ja]
             for i in np.arange(-mmm1, mmm1 + 1):
                 for j in np.arange(-mmm2, mmm2 + 1):
                     for k in np.arange(-mmm3, mmm3 + 1):
@@ -117,6 +110,6 @@ def get_Eewald(atoms, gcut=2, gamma=1e-8):
                             G = i * g1 + j * g2 + k * g3
                             GX = np.sum(G * dX)
                             G2 = np.sum(G**2)
-                            x = 2 * np.pi / Omega * np.exp(-0.25 * G2 / nu**2) / G2
+                            x = 2 * np.pi / atoms.Omega * np.exp(-0.25 * G2 / nu**2) / G2
                             Eewald += x * ZiZj * np.cos(GX)
     return Eewald
