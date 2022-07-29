@@ -13,7 +13,7 @@ def scf_step(scf):
     return get_E(scf)
 
 
-def sd(scf, Nit, beta=1e-5, etol=1e-6):
+def sd(scf, Nit, etol=1e-6, beta=1e-5):
     '''
         Steepest descent minimization algorithm.
         An SCF algorithm.
