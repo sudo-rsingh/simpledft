@@ -6,6 +6,7 @@ A simple density functional theory (DFT) code.
 
 SimpleDFT is a Python implementation of the [DFT++](https://arxiv.org/abs/cond-mat/9909130) pragmas proposed by Prof. Thomas Arias.
 It is also the minimalistic prototype for the [eminus](https://gitlab.com/nextdft/eminus) code, which was introduced in the [master thesis](https://www.researchgate.net/publication/356537762_Domain-averaged_Fermi_holes_A_self-interaction_correction_perspective) of Wanja Timm Schulze to explain theory and software development compactly.
+
 **Note: From version 2.0 on, the implementation will deviate a bit from the master thesis to be in line with eminus.**
 
 | SimpleDFT | Description |
@@ -19,13 +20,13 @@ It is also the minimalistic prototype for the [eminus](https://gitlab.com/nextdf
 # Installation
 The package and all necessary dependencies can be installed using pip
 
-```bash
+```terminal
 pip install simpledft
 ```
 
 # Examples
 You can run the example calculations, i.e., the H atom, He atom, and H2 molecule with the following command
 
-```bash
+```terminal
 python3 examples.py
 ```
