@@ -3,7 +3,7 @@ import numpy as np
 
 class Atoms:
     '''Atoms object that holds all system and cell parameters.'''
-    def __init__(self, atom, X, a, ecut, Z, s, f, Nstate):
+    def __init__(self, atom, X, a, ecut, Z, s, f):
         self.atom = atom
         self.X = X
         self.a = a
@@ -11,7 +11,6 @@ class Atoms:
         self.Z = Z
         self.s = s
         self.f = f
-        self.Nstate = Nstate
         self.initialize()
 
     def initialize(self):
@@ -51,6 +50,7 @@ class Atoms:
         self.R = R
         self.Omega = np.abs(np.linalg.det(R))
         self.r = M @ np.linalg.inv(np.diag(self.s)) @ R.T
+        self.Nstate = len(self.f)
         return
 
     def _set_G(self, N):
