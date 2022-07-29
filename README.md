@@ -1,3 +1,5 @@
+![simpledft logo](https://gitlab.com/nextdft/simpledft/-/raw/main/logo/simpledft_logo.png)
+
 # SimpleDFT
 [![language](https://img.shields.io/badge/language-Python3-green)](https://www.python.org)
 [![license](https://img.shields.io/badge/license-APACHE2-lightgrey)](https://gitlab.com/nextdft/simpledft/-/blob/main/LICENSE)
