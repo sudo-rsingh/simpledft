@@ -5,6 +5,3 @@ max-doc-length  = 100
 ignore = E741, E743, \  # Ambiguous variable names and function definitions
          W504, \        # Line break after binary operator
          D              # Docstring warnings
-
-# Ignore line length in examples.py
-per-file-ignores = examples.py:E501,W505
