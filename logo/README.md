@@ -8,7 +8,6 @@ The following color palette has been used
 
 | Colors    |
 | :-------: |
-| `#006700` |
-| `#1a962b` |
-| `#59c859` |
-
+| `#7e0019` |
+| `#b5123e` |
+| `#ed5168` |
