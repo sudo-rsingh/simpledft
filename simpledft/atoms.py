@@ -46,11 +46,14 @@ class Atoms:
                    List. 3.3
         '''
         self.Natoms = len(self.atom)
+        self.Nstate = len(self.f)
+        self.X = np.asarray(self.X)
+        self.Z = np.asarray(self.Z)
+
         R = self.a * np.eye(3)
         self.R = R
         self.Omega = np.abs(np.linalg.det(R))
         self.r = M @ np.linalg.inv(np.diag(self.s)) @ R.T
-        self.Nstate = len(self.f)
         return
 
     def _set_G(self, N):
