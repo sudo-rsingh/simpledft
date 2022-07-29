@@ -25,8 +25,8 @@ pip install simpledft
 ```
 
 # Examples
-You can run the example calculations, i.e., the H atom, He atom, and H2 molecule with the following command
+Example calculations, i.e., the H atom, He atom, and H2 molecule can be executed with
 
 ```terminal
-python3 examples.py
+python examples.py
 ```
