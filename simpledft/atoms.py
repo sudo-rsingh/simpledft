@@ -3,7 +3,7 @@ import numpy as np
 
 class Atoms:
     '''Atoms object that holds all system and cell parameters.'''
-    def __init__(self, atom, X, a, ecut, Z, s, f, Ns):
+    def __init__(self, atom, X, a, ecut, Z, s, f, Nstate):
         self.atom = atom
         self.X = X
         self.a = a
@@ -11,7 +11,7 @@ class Atoms:
         self.Z = Z
         self.s = s
         self.f = f
-        self.Ns = Ns
+        self.Nstate = Nstate
         self.initialize()
 
     def initialize(self):

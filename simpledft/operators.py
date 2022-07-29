@@ -79,15 +79,15 @@ def I(atoms, W):
         if W.ndim == 1:
             Wfft = np.zeros(n, dtype=complex)
         else:
-            Wfft = np.zeros((n, atoms.Ns), dtype=complex)
+            Wfft = np.zeros((n, atoms.Nstate), dtype=complex)
         Wfft[atoms.active] = W
 
     if W.ndim == 1:
         Wfft = Wfft.reshape(atoms.s)
         Finv = np.fft.ifftn(Wfft).ravel()
     else:
-        Wfft = Wfft.reshape(np.append(atoms.s, atoms.Ns))
-        Finv = np.fft.ifftn(Wfft, axes=(0, 1, 2)).reshape((n, atoms.Ns))
+        Wfft = Wfft.reshape(np.append(atoms.s, atoms.Nstate))
+        Finv = np.fft.ifftn(Wfft, axes=(0, 1, 2)).reshape((n, atoms.Nstate))
     return Finv * n
 
 
@@ -102,8 +102,8 @@ def J(atoms, W):
         Wfft = W.reshape(atoms.s)
         F = np.fft.fftn(Wfft).ravel()
     else:
-        Wfft = W.reshape(np.append(atoms.s, atoms.Ns))
-        F = np.fft.fftn(Wfft, axes=(0, 1, 2)).reshape((n, atoms.Ns))
+        Wfft = W.reshape(np.append(atoms.s, atoms.Nstate))
+        F = np.fft.fftn(Wfft, axes=(0, 1, 2)).reshape((n, atoms.Nstate))
     return F / n
 
 

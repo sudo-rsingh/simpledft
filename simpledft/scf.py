@@ -27,6 +27,6 @@ class SCF:
             Latex: List. 3.18
         '''
         np.random.seed(seed)
-        W = np.random.randn(len(self.atoms.G2c), self.atoms.Ns)
+        W = np.random.randn(len(self.atoms.G2c), self.atoms.Nstate)
         self.W = orth(self.atoms, self.op, W)
         return
