@@ -3,9 +3,9 @@
 
 <svg
    sodipodi:docname="simpledft.svg"
-   width="270mm"
+   width="264mm"
    height="86mm"
-   viewBox="0 0 956.69348 304.72452"
+   viewBox="0 0 935.43362 304.72452"
    id="svg2"
    version="1.1"
    inkscape:version="1.1.2 (0a00cf5339, 2022-02-04)"
@@ -23,9 +23,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="0.70710678"
-     inkscape:cx="168.99852"
-     inkscape:cy="139.30004"
+     inkscape:zoom="0.35355339"
+     inkscape:cx="951.76573"
+     inkscape:cy="306.88434"
      inkscape:document-units="px"
      inkscape:current-layer="text4411"
      showgrid="false"
@@ -95,7 +95,7 @@
          inkscape:connector-curvature="0" />
       <g
          aria-label="imple"
-         transform="matrix(1.0069253,0,0,0.99312217,-1.1276594e-5,-27.234062)"
+         transform="matrix(1.0069253,0,0,0.99312217,-21.595954,-27.234062)"
          id="text11292"
          style="font-size:278.54px;line-height:1.25;letter-spacing:-21.6938px;fill:#7e0019;stroke-width:1.45081px">
         <path
