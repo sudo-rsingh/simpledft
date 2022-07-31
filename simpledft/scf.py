@@ -29,4 +29,3 @@ class SCF:
         np.random.seed(seed)
         W = np.random.randn(len(self.atoms.G2c), self.atoms.Nstate)
         self.W = orth(self.atoms, self.op, W)
-        return
