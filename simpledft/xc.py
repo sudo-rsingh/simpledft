@@ -2,9 +2,8 @@ import numpy as np
 
 
 def lda_slater_x(n, alpha=2 / 3):
-    '''
-        Slater exchange functional (spin-paired).
-        Latex: Eq. 2.11
+    '''Slater exchange functional (spin-paired).
+    Thesis: Eq. 2.11
     '''
     third = 1 / 3
     pi34 = (3 / (4 * np.pi))**third
@@ -17,9 +16,8 @@ def lda_slater_x(n, alpha=2 / 3):
 
 
 def lda_vwn_c(n):
-    '''
-        Vosko-Wilk-Nusair parametrization of the correlation functional (spin-paired).
-        Latex: Eq. 2.12 ff.
+    '''Vosko-Wilk-Nusair parametrization of the correlation functional (spin-paired).
+    Thesis: Eq. 2.12 ff.
     '''
     third = 1 / 3
     pi34 = (3 / (4 * np.pi))**third

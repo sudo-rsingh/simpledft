@@ -14,11 +14,9 @@ def scf_step(scf):
 
 
 def sd(scf, Nit, etol=1e-6, beta=1e-5):
-    '''
-        Steepest descent minimization algorithm.
-        An SCF algorithm.
-        Latex: List. 3.21
-               Fig. 3.2
+    '''Steepest descent minimization algorithm.
+    Thesis: List. 3.21
+            Fig. 3.2
     '''
     Elist = []
 

@@ -4,9 +4,8 @@ import numpy as np
 
 
 def get_E(scf):
-    '''
-        Calculate energy contributions.
-        Latex: Eq. 2.49
+    '''Calculate energy contributions.
+    Thesis: Eq. 2.49
     '''
     Ekin = get_Ekin(scf.atoms, scf.op, scf.Y)
     Ecoul = get_Ecoul(scf.op, scf.n, scf.phi)
@@ -16,9 +15,8 @@ def get_E(scf):
 
 
 def get_Ekin(atoms, op, W):
-    '''
-        Calculate the kinetic energy.
-        Latex: Eq. 2.37
+    '''Calculate the kinetic energy.
+    Thesis: Eq. 2.37
     '''
     F = np.diag(atoms.f)
     T = -0.5 * np.trace(F @ (W.conj().T @ op.L(W)))
@@ -26,36 +24,32 @@ def get_Ekin(atoms, op, W):
 
 
 def get_Ecoul(op, n, phi):
-    '''
-        Calculate the Coulomb energy.
-        Latex: Eq. 2.40 + Eq. 2.41 (as in Eq. 2.49)
+    '''Calculate the Coulomb energy.
+    Thesis: Eq. 2.40 + Eq. 2.41 (as in Eq. 2.49)
     '''
     Ecoul = 0.5 * n.conj().T @ op.Jdag(op.O(phi))
     return np.real(Ecoul)
 
 
 def get_Exc(op, n, exc):
-    '''
-        Calculate the exchange-correlation energy.
-        Latex: Eq. 2.39
+    '''Calculate the exchange-correlation energy.
+    Thesis: Eq. 2.39
     '''
     Exc = n.conj().T @ op.Jdag(op.O(op.J(exc)))
     return np.real(Exc)
 
 
 def get_Een(n, Vreciproc):
-    '''
-       Calculate the electron-ion interaction.
-       Latex: Eq. 2.38
+    '''Calculate the electron-ion interaction.
+    Thesis: Eq. 2.38
     '''
     Een = Vreciproc.conj().T @ n
     return np.real(Een)
 
 
 def get_Eewald(atoms, gcut=2, gamma=1e-8):
-    '''
-        Calculate the Ewald energy.
-        Latex: Eq. A.12 ff.
+    '''Calculate the Ewald energy.
+    Thesis: Eq. A.12 ff.
     '''
     def get_index_vectors(s):
         m1 = np.arange(-s[0], s[0] + 1)

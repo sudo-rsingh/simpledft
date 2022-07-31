@@ -9,6 +9,7 @@ from .potentials import coulomb
 
 class SCF:
     '''SCF function to handle direct minimizations.'''
+
     def __init__(self, atoms):
         self.atoms = atoms
         self.op = PWBasis(atoms)
@@ -22,9 +23,8 @@ class SCF:
         return self.Etot
 
     def _init_W(self, seed=1234):
-        '''
-            Generate random initial-guess coefficients as starting values.
-            Latex: List. 3.18
+        '''Generate random initial-guess coefficients as starting values.
+        Thesis: List. 3.18
         '''
         np.random.seed(seed)
         W = np.random.randn(len(self.atoms.G2c), self.atoms.Nstate)
