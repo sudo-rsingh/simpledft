@@ -15,13 +15,13 @@ def calculate(atoms):
 if __name__ == '__main__':
     H = Atoms(['H'], [[0, 0, 0]], 16, 16, [1], [60, 60, 60], [1])
     calculate(H)
-    # Outout:   Etot(['H']) = -0.439496 Eh
+    # Outout:  Etot(['H']) = -0.438419 Eh
 
     He = Atoms(['He'], [[0, 0, 0]], 16, 16, [2], [60, 60, 60], [2])
     calculate(He)
-    # Outout:   Etot(['He']) = -2.635366 Eh
+    # Outout:  Etot(['He']) = -2.632034 Eh
 
     # Experimental geometry from CCCBDB: https://cccbdb.nist.gov/exp2x.asp?casno=1333740&charge=0
     H2 = Atoms(['H', 'H'], [[0, 0, 0], [1.4, 0, 0]], 16, 16, [1, 1], [60, 60, 60], [2])
     calculate(H2)
-    # Outout:   Etot(['H', 'H']) = -1.116800 Eh
+    # Outout:  Etot(['H', 'H']) = -1.113967 Eh
