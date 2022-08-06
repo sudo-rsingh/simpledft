@@ -32,3 +32,12 @@ Example calculations, i.e., the H atom, He atom, and H2 molecule can be executed
 ```terminal
 python examples.py
 ```
+
+# Simplifications
+This code is about implementing plane wave DFT as simple as possible, while still being general. To classify the shortcomings from a fully-fletched DFT code, the most important simplifications are listed below
+* Restricted Kohn-Sham DFT only, no open-shell systems
+* LDA only, no functionals using gradients
+* All-electron Coulomb potential, no pseudopotentials to only treat valence electrons
+* Gamma-point only, no band paths
+* Steepest descent only, no sophisticated minimizations
+* Random starting guess only, no calculated guess of the density
