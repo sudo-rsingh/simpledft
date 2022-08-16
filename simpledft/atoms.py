@@ -65,7 +65,7 @@ class Atoms:
         '''
         G = 2 * np.pi * N @ np.linalg.inv(self.R)
         self.G = G
-        G2 = np.sum(G**2, axis=1)
+        G2 = np.linalg.norm(G, axis=1)**2
         self.G2 = G2
         active = np.nonzero(G2 <= 2 * self.ecut)
         self.active = active

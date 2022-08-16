@@ -75,10 +75,10 @@ def get_Eewald(atoms, gcut=2, gamma=1e-8):
             dX = atoms.X[ia] - atoms.X[ja]
             ZiZj = atoms.Z[ia] * atoms.Z[ja]
             for t in T:
-                rmag = np.sqrt(np.sum((dX - t)**2))
+                rmag = np.sqrt(np.linalg.norm(dX - T)**2)
                 Eewald += 0.5 * ZiZj * math.erfc(rmag * nu) / rmag
             if ia != ja:
-                rmag = np.sqrt(np.sum(dX**2))
+                rmag = np.sqrt(np.linalg.norm(dX)**2)
                 Eewald += 0.5 * ZiZj * math.erfc(rmag * nu) / rmag
 
     g = 2 * np.pi * np.linalg.inv(atoms.R.T)
@@ -86,7 +86,7 @@ def get_Eewald(atoms, gcut=2, gamma=1e-8):
     s = np.rint(gcut / gm + 1.5)
     M = get_index_vectors(s)
     G = M @ g
-    G2 = np.sum(G**2, axis=1)
+    G2 = np.linalg.norm(G, axis=1)**2
     prefactor = 2 * np.pi / atoms.Omega * np.exp(-0.25 * G2 / nu**2) / G2
 
     for ia in range(atoms.Natoms):
