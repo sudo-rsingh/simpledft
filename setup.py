@@ -11,7 +11,7 @@ setup(
     long_description_content_type='text/markdown',
     author='Wanja Timm Schulze',
     author_email='wangenau@protonmail.com',
-    url='https://gitlab.com/nextdft/simpledft',
+    url='https://gitlab.com/esp42/sage/simpledft',
     packages=find_packages(),
     classifiers=[
         'Development Status :: 5 - Production/Stable',
@@ -32,11 +32,11 @@ setup(
     ],
     license='APACHE2.0',
     install_requires=['numpy>=1.10'],
-    keywords=['NextDFT'],
+    keywords=['ESP'],
     include_package_data=True,
     zip_safe=False,
     python_requires='>=3.5',
     project_urls={
-        'Bug Tracker': 'https://gitlab.com/nextdft/simpledft/-/issues'
+        'Bug Tracker': 'https://gitlab.com/esp42/sage/simpledft/-/issues'
     }
 )
