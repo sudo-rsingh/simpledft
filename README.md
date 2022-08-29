@@ -4,10 +4,9 @@
 [![language](https://img.shields.io/badge/language-Python3-green)](https://www.python.org)
 [![license](https://img.shields.io/badge/license-APACHE2-lightgrey)](https://gitlab.com/esp42/sage/simpledft/-/blob/main/LICENSE)
 
-A simple plane wave density functional theory (DFT) code.
-
-SimpleDFT is a Python implementation of the [DFT++](https://arxiv.org/abs/cond-mat/9909130) pragmas proposed by Thomas Arias et al.    
-It is also the minimalistic prototype for the [eminus](https://gitlab.com/esp42/sage/eminus) code,   
+SimpleDFT is a simple plane wave density functional theory (DFT) code.
+It is a Python implementation of the [DFT++](https://arxiv.org/abs/cond-mat/9909130) pragmas proposed by Thomas Arias et al.
+Also, it serves as the minimalistic prototype for the [eminus](https://gitlab.com/esp42/sage/eminus) code,
 which was introduced in the [master thesis](https://www.researchgate.net/publication/356537762_Domain-averaged_Fermi_holes_A_self-interaction_correction_perspective) of Wanja Timm Schulze to explain theory and software development compactly.
 
 **Note: From version 2.0 on, the implementation will slightly deviate from the master thesis to be in line with eminus.**
@@ -35,7 +34,7 @@ python examples.py
 ```
 
 # Simplifications
-This code is about implementing plane wave DFT as simple as possible, while still being general.    
+This code is about implementing plane wave DFT as simple as possible, while still being general.
 To classify the shortcomings from a fully-fletched DFT code, the most important simplifications are listed below
 * Restricted Kohn-Sham DFT only, no open-shell systems
 * LDA only, no functionals using gradients
