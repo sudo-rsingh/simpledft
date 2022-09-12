@@ -8,7 +8,7 @@ from .potentials import coulomb
 
 
 class SCF:
-    '''SCF function to handle direct minimizations.'''
+    '''SCF class to handle direct minimizations.'''
 
     def __init__(self, atoms):
         self.atoms = atoms
