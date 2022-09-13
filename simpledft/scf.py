@@ -19,8 +19,7 @@ class SCF:
     def run(self, Nit=1001, etol=1e-6):
         '''Run the self-consistent field (SCF) calculation.'''
         self.Eewald = get_Eewald(self.atoms)
-        self.Etot = sd(self, Nit, etol)
-        return self.Etot
+        return sd(self, Nit, etol)
 
     def _init_W(self, seed=1234):
         '''Generate random initial-guess coefficients as starting values.

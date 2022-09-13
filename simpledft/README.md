@@ -12,4 +12,4 @@ Main source code directory.
 | potentials.py  | Potential |
 | scf.py         | SCF class definition |
 | utils.py       | Linear algebra calculation utilities |
-| xc.py          | Exchange-correlation functional |
+| xc.py          | Exchange-correlation functionals |
