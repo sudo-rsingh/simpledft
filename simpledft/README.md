@@ -11,5 +11,5 @@ Main source code directory.
 | operators.py   | Plane wave basis-set dependent operators |
 | potentials.py  | Potential |
 | scf.py         | SCF class definition |
-| utils.py       | Linear algebra calculation utilities |
+| utils.py       | Linear algebra and random utilities |
 | xc.py          | Exchange-correlation functionals |

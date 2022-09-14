@@ -1,10 +1,9 @@
-import numpy as np
-
 from .dft import orth
 from .energies import get_Eewald
 from .minimizer import sd
 from .operators import PWBasis
 from .potentials import coulomb
+from .utils import pseudo_uniform
 
 
 class SCF:
@@ -25,6 +24,5 @@ class SCF:
         '''Generate random initial-guess coefficients as starting values.
         Thesis: List. 3.18
         '''
-        np.random.seed(seed)
-        W = np.random.randn(len(self.atoms.G2c), self.atoms.Nstate)
+        W = pseudo_uniform((len(self.atoms.G2c), self.atoms.Nstate), seed)
         self.W = orth(self.atoms, self.op, W)
