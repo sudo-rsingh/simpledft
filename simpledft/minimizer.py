@@ -8,8 +8,9 @@ def scf_step(scf):
     scf.Y = orth(scf.atoms, scf.op, scf.W)
     scf.n = get_n_total(scf.atoms, scf.op, scf.Y)
     scf.phi = solve_poisson(scf.atoms, scf.op, scf.n)
-    scf.exc = lda_slater_x(scf.n)[0] + lda_chachiyo_c(scf.n)[0]
-    scf.vxc = lda_slater_x(scf.n)[1] + lda_chachiyo_c(scf.n)[1]
+    x, c = lda_slater_x(scf.n), lda_chachiyo_c(scf.n)
+    scf.exc = x[0] + c[0]
+    scf.vxc = x[1] + c[1]
     return get_E(scf)
 
 
