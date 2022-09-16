@@ -15,7 +15,7 @@ def sqrtm(A):
 
 def pseudo_uniform(size, seed=1234):
     '''Pseudo uniform random number generator.'''
-    U = np.zeros(size)
+    U = np.zeros(size, dtype=np.complex64)
     mult = 16807
     mod = (2**31) - 1
     x = (seed * mult + 1) % mod
