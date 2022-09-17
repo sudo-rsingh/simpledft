@@ -4,16 +4,16 @@ References for the DFT++ formulation: https://doi.org/10.1016/s0010-4655(00)0007
 Code annotations reference this master thesis: http://dx.doi.org/10.13140/RG.2.2.27958.42568/2
 More documentation can be found inside the eminus routines: https://gitlab.com/esp42/sage/eminus
 '''
-from time import perf_counter
+import time
 
 from simpledft import Atoms, SCF
 
 
 def calculate(atoms):
-    start = perf_counter()
+    start = time.perf_counter()
     etot = SCF(atoms).run()
     print('Etot({}) = {:.6f} Eh'.format(atoms.atom, etot))
-    print(' {:.6f} seconds'.format(perf_counter() - start))
+    print(' {:.6f} seconds'.format(time.perf_counter() - start))
 
 
 if __name__ == '__main__':
