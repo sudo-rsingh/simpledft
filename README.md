@@ -8,6 +8,7 @@ SimpleDFT is a simple plane wave density functional theory (DFT) code.
 It is a Python implementation of the [DFT++](https://arxiv.org/abs/cond-mat/9909130) pragmas proposed by Thomas Arias et al.
 Also, it serves as the minimalistic prototype for the [eminus](https://gitlab.com/wangenau/eminus) code,
 which was introduced in the [master thesis](https://www.researchgate.net/publication/356537762_Domain-averaged_Fermi_holes_A_self-interaction_correction_perspective) of Wanja Timm Schulze to explain theory and software development compactly.
+There is also a version written in Julia, called [SimpleDFT.jl](https://gitlab.com/wangenau/simpledft.jl).
 
 **Note: From version 2.0 on, the implementation will slightly deviate from the master thesis to be in line with eminus.**
 
