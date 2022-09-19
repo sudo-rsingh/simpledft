@@ -28,6 +28,7 @@ def lda_chachiyo_c(n):
 
 def lda_vwn_c(n):
     '''Vosko-Wilk-Nusair parametrization of the correlation functional (spin-paired).
+    Not used, only for reference.
     Thesis: Eq. 2.12 ff.
     '''
     rs = (3 / (4 * np.pi * n))**(1 / 3)
