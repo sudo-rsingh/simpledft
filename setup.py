@@ -11,7 +11,7 @@ setup(
     long_description_content_type='text/markdown',
     author='Wanja Timm Schulze',
     author_email='wangenau@protonmail.com',
-    url='https://gitlab.com/esp42/sage/simpledft',
+    url='https://gitlab.com/wangenau/simpledft',
     packages=find_packages(),
     classifiers=[
         'Development Status :: 5 - Production/Stable',
@@ -37,6 +37,6 @@ setup(
     zip_safe=False,
     python_requires='>=3.5',
     project_urls={
-        'Bug Tracker': 'https://gitlab.com/esp42/sage/simpledft/-/issues'
+        'Bug Tracker': 'https://gitlab.com/wangenau/simpledft/-/issues'
     }
 )
