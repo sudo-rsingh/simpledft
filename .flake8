@@ -2,5 +2,8 @@
 max-line-length = 100
 max-doc-length  = 100
 
-ignore = E741, E743, \  # Ambiguous variable names and function definitions
-         D              # Docstring warnings
+ignore =
+    # E741, E743: Ambiguous variable names and function definitions
+    E741, E743
+    # Docstring warnings
+    D
