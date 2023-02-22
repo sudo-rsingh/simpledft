@@ -1,6 +1,7 @@
 ![simpledft logo](https://gitlab.com/wangenau/simpledft/-/raw/main/logo/simpledft_logo.png)
 
 # SimpleDFT
+[![pypi](https://img.shields.io/pypi/v/simpledft?color=b5123e)](https://pypi.org/project/simpledft)
 [![language](https://img.shields.io/badge/language-Python3-green)](https://www.python.org)
 [![license](https://img.shields.io/badge/license-APACHE2-lightgrey)](https://gitlab.com/wangenau/simpledft/-/blob/main/LICENSE)
 
