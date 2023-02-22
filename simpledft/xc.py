@@ -1,7 +1,7 @@
 import numpy as np
 
 
-def lda_slater_x(n):
+def lda_x(n):
     '''Slater exchange functional (spin-paired).
     Thesis: Eq. 2.11
     '''
@@ -14,7 +14,7 @@ def lda_slater_x(n):
     return ex, vx
 
 
-def lda_chachiyo_c(n):
+def lda_c_chachiyo(n):
     '''Chachiyo parametrization of the correlation functional (spin-paired).'''
     a = -0.01554535  # (np.log(2) - 1) / (2 * np.pi**2)
     b = 20.4562557
@@ -26,7 +26,7 @@ def lda_chachiyo_c(n):
     return ec, vc
 
 
-def lda_vwn_c(n):
+def lda_c_vwn(n):
     '''Vosko-Wilk-Nusair parametrization of the correlation functional (spin-paired).
     Not used, only for reference as it was used in the master thesis.
     Thesis: Eq. 2.12 ff.

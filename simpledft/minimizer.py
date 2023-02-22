@@ -1,6 +1,6 @@
 from .dft import get_grad, get_n_total, orth, solve_poisson
 from .energies import get_E
-from .xc import lda_chachiyo_c, lda_slater_x
+from .xc import lda_c_chachiyo, lda_x
 
 
 def scf_step(scf):
@@ -8,7 +8,7 @@ def scf_step(scf):
     scf.Y = orth(scf.atoms, scf.op, scf.W)
     scf.n = get_n_total(scf.atoms, scf.op, scf.Y)
     scf.phi = solve_poisson(scf.atoms, scf.op, scf.n)
-    x, c = lda_slater_x(scf.n), lda_chachiyo_c(scf.n)
+    x, c = lda_x(scf.n), lda_c_chachiyo(scf.n)
     scf.exc = x[0] + c[0]
     scf.vxc = x[1] + c[1]
     return get_E(scf)
