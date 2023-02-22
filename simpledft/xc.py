@@ -20,6 +20,7 @@ def lda_chachiyo_c(n):
     b = 20.4562557
 
     rs = (3 / (4 * np.pi * n))**(1 / 3)
+
     ec = a * np.log(1 + b / rs + b / rs**2)
     vc = ec + a * b * (2 + rs) / (3 * (b + b * rs + rs**2))
     return ec, vc
