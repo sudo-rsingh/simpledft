@@ -46,7 +46,7 @@ class Atoms:
         '''
         self.Natoms = len(self.atom)
         self.Nstate = len(self.f)
-        self.X = np.asarray(self.X)
+        self.X = np.atleast_2d(self.X)
         self.Z = np.asarray(self.Z)
 
         R = self.a * np.eye(3)
