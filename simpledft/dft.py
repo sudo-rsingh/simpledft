@@ -1,6 +1,6 @@
 import numpy as np
 
-from .utils import diagprod, sqrtm
+from .utils import sqrtm
 
 
 def solve_poisson(atoms, op, n):
@@ -49,7 +49,7 @@ def H(atoms, op, W, Y, n, phi, vxc, Vreciproc):
             List. 3.26
     '''
     Veff = Vreciproc + op.Jdag(op.O(op.J(vxc) + phi))
-    return -0.5 * op.L(W) + op.Idag(diagprod(Veff, op.I(W)))
+    return -0.5 * op.L(W) + op.Idag(Veff[:, None] * op.I(W))
 
 
 def Q(inp, U):
