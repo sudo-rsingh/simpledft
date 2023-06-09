@@ -1,6 +1,7 @@
 [flake8]
 max-line-length = 100
 max-doc-length  = 100
+max-complexity = 10
 
 ignore =
     # E741, E743: Ambiguous variable names and function definitions
