@@ -6,7 +6,6 @@ def lda_x(n):
     Thesis: Eq. 2.11
     '''
     f = -3 / 4 * (3 / (2 * np.pi))**(2 / 3)
-
     rs = (3 / (4 * np.pi * n))**(1 / 3)
 
     ex = f / rs
@@ -31,23 +30,23 @@ def lda_c_vwn(n):
     Not used, only for reference as it was used in the master thesis.
     Thesis: Eq. 2.12 ff.
     '''
-    a = 0.0310907
+    A = 0.0310907
     b = 3.72744
     c = 12.9352
     x0 = -0.10498
 
     rs = (3 / (4 * np.pi * n))**(1 / 3)
 
-    q = np.sqrt(4 * c - b * b)
-    f1 = 2 * b / q
-    f2 = b * x0 / (x0 * x0 + b * x0 + c)
-    f3 = 2 * (2 * x0 + b) / q
-    rs12 = np.sqrt(rs)
-    fx = rs + b * rs12 + c
-    qx = np.arctan(q / (2 * rs12 + b))
+    x = np.sqrt(rs)
+    X = rs + b * x + c
+    Q = np.sqrt(4 * c - b**2)
+    fx0 = b * x0 / (x0**2 + b * x0 + c)
+    f3 = 2 * (2 * x0 + b) / Q
+    tx = 2 * x + b
+    tanx = np.arctan(Q / tx)
 
-    ec = a * (np.log(rs / fx) + f1 * qx - f2 * (np.log((rs12 - x0)**2 / fx) + f3 * qx))
-    tx = 2 * rs12 + b
-    tt = tx * tx + q * q
-    vc = ec - rs12 * a / 6 * (2 / rs12 - tx / fx - 4 * b / tt - f2 * (2 / (rs12 - x0) - tx / fx - 4 * (2 * x0 + b) / tt))  # noqa: E501
+    ec = A * (np.log(rs / X) + 2 * b / Q * tanx - fx0 * (np.log((x - x0)**2 / X) + f3 * tanx))
+
+    tt = tx**2 + Q**2
+    vc = ec - x * A / 6 * (2 / x - tx / X - 4 * b / tt - fx0 * (2 / (x - x0) - tx / X - 4 * (2 * x0 + b) / tt))  # noqa: E501
     return ec, vc

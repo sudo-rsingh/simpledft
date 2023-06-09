@@ -19,7 +19,7 @@ def get_Ekin(atoms, op, W):
     Thesis: Eq. 2.37
     '''
     F = np.diag(atoms.f)
-    T = -0.5 * np.trace(F @ (W.conj().T @ op.L(W)))
+    T = -0.5 * np.trace(F @ W.conj().T @ op.L(W))
     return np.real(T)
 
 
@@ -27,7 +27,7 @@ def get_Ecoul(op, n, phi):
     '''Calculate the Coulomb energy.
     Thesis: Eq. 2.40 + Eq. 2.41 (as in Eq. 2.49)
     '''
-    Ecoul = 0.5 * n.conj().T @ op.Jdag(op.O(phi))
+    Ecoul = 0.5 * n @ op.Jdag(op.O(phi))
     return np.real(Ecoul)
 
 
@@ -35,7 +35,7 @@ def get_Exc(op, n, exc):
     '''Calculate the exchange-correlation energy.
     Thesis: Eq. 2.39
     '''
-    Exc = n.conj().T @ op.Jdag(op.O(op.J(exc)))
+    Exc = n @ op.Jdag(op.O(op.J(exc)))
     return np.real(Exc)
 
 
@@ -74,7 +74,7 @@ def get_Eewald(atoms, gcut=2, gamma=1e-8):
         for ja in range(atoms.Natoms):
             dX = atoms.X[ia] - atoms.X[ja]
             ZiZj = atoms.Z[ia] * atoms.Z[ja]
-            for t in T:
+            for _ in T:
                 rmag = np.sqrt(np.linalg.norm(dX - T)**2)
                 Eewald += 0.5 * ZiZj * math.erfc(rmag * nu) / rmag
             if ia != ja:

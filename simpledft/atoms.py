@@ -26,9 +26,9 @@ class Atoms:
                 List 3.5
         '''
         ms = np.arange(np.prod(self.s))
-        m1 = ms % self.s[0]
-        m2 = np.floor(ms / self.s[0]) % self.s[1]
-        m3 = np.floor(ms / (self.s[0] * self.s[1])) % self.s[2]
+        m1 = np.floor(ms / (self.s[2] * self.s[1])) % self.s[0]
+        m2 = np.floor(ms / self.s[2]) % self.s[1]
+        m3 = ms % self.s[2]
         M = np.column_stack((m1, m2, m3))
 
         n1 = m1 - (m1 > self.s[0] / 2) * self.s[0]
@@ -70,4 +70,4 @@ class Atoms:
         active = np.nonzero(G2 <= 2 * self.ecut)
         self.active = active
         self.G2c = G2[active]
-        self.Sf = np.sum(np.exp(-1j * self.G @ self.X.conj().T), axis=1)
+        self.Sf = np.sum(np.exp(-1j * self.G @ self.X.T), axis=1)

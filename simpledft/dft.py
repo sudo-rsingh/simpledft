@@ -36,11 +36,12 @@ def get_grad(atoms, op, W, Y, n, phi, vxc, Vreciproc):
     F = np.diag(atoms.f)
     HW = H(atoms, op, W, Y, n, phi, vxc, Vreciproc)
     WHW = W.conj().T @ HW
-    U = W.conj().T @ op.O(W)
+    OW = op.O(W)
+    U = W.conj().T @ OW
     invU = np.linalg.inv(U)
     U12 = sqrtm(invU)
     Ht = U12 @ WHW @ U12
-    return (HW - (op.O(W) @ invU) @ WHW) @ (U12 @ F @ U12) + op.O(W) @ (U12 @ Q(Ht @ F - F @ Ht, U))
+    return (HW - (OW @ invU) @ WHW) @ (U12 @ F @ U12) + OW @ (U12 @ Q(Ht @ F - F @ Ht, U))
 
 
 def H(atoms, op, W, Y, n, phi, vxc, Vreciproc):
