@@ -74,8 +74,8 @@ def get_Eewald(atoms, gcut=2, gamma=1e-8):
         for ja in range(atoms.Natoms):
             dX = atoms.X[ia] - atoms.X[ja]
             ZiZj = atoms.Z[ia] * atoms.Z[ja]
-            for _ in T:
-                rmag = np.sqrt(np.linalg.norm(dX - T)**2)
+            for t in T:
+                rmag = np.sqrt(np.linalg.norm(dX - t)**2)
                 Eewald += 0.5 * ZiZj * math.erfc(rmag * nu) / rmag
             if ia != ja:
                 rmag = np.sqrt(np.linalg.norm(dX)**2)

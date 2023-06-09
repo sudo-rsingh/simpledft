@@ -28,4 +28,4 @@ if __name__ == '__main__':
     # Experimental geometry from CCCBDB: https://cccbdb.nist.gov/exp2x.asp?casno=1333740&charge=0
     H2 = Atoms(['H', 'H'], [[0, 0, 0], [1.4, 0, 0]], 16, 16, [1, 1], [60, 60, 60], [2])
     calculate(H2)
-    # Output:  Etot(['H', 'H']) = -1.113969 Eh
+    # Output:  Etot(['H', 'H']) = -1.113968 Eh
