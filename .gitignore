@@ -5,3 +5,6 @@ __pycache__/
 # Packaging files
 dist/
 *.egg-info/
+
+# Environments
+.envrc
