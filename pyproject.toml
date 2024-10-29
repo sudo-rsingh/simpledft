@@ -33,3 +33,12 @@ classifiers = [
 [project.urls]
 Documentation = "https://wangenau.gitlab.io/simpledft_pages"
 Issues = "https://gitlab.com/wangenau/simpledft/-/issues"
+
+[tool.ruff]
+line-length = 100
+respect-gitignore = true
+
+[tool.ruff.lint]
+ignore = [
+    "E743",  # Ambiguous function names
+]
