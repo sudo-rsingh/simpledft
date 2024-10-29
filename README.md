@@ -1,9 +1,9 @@
 ![simpledft logo](https://gitlab.com/wangenau/simpledft/-/raw/main/logo/simpledft_logo.png)
 
 # SimpleDFT
-[![pypi](https://img.shields.io/pypi/v/simpledft?color=b5123e)](https://pypi.org/project/simpledft)
-[![language](https://img.shields.io/badge/language-Python3-green)](https://www.python.org)
-[![license](https://img.shields.io/badge/license-APACHE2-lightgrey)](https://gitlab.com/wangenau/simpledft/-/blob/main/LICENSE)
+[![Version](https://img.shields.io/pypi/v/simpledft?color=b5123e&logo=python&logoColor=ed5168&label=Version)](https://pypi.org/project/simpledft)
+[![Python](https://img.shields.io/pypi/pyversions/simpledft?color=b5123e&logo=python&logoColor=ed5168&label=Python)](https://www.python.org)
+[![License](https://img.shields.io/badge/license-Apache2.0-b5123e?logo=python&logoColor=ed5168&label=License)](https://gitlab.com/wangenau/simpledft/-/blob/main/LICENSE)
 
 SimpleDFT is a simple plane wave density functional theory (DFT) code.
 It is a Python implementation of the [DFT++](https://arxiv.org/abs/cond-mat/9909130) pragmas proposed by Thomas Arias et al.
@@ -21,21 +21,21 @@ There is also a version written in Julia, called [SimpleDFT.jl](https://gitlab.c
 | Basis set| Plane waves (PW) |
 | DFT | Restricted Kohn-Sham (RKS) |
 
-# Installation
+## Installation
 The package and all necessary dependencies can be installed using pip
 
 ```terminal
 pip install simpledft
 ```
 
-# Examples
+## Examples
 Example calculations, i.e., the H atom, He atom, and H2 molecule can be executed with
 
 ```terminal
 python examples.py
 ```
 
-# Simplifications
+## Simplifications
 This code is about implementing plane wave DFT as simple as possible, while still being general.
 To classify the shortcomings from a fully-fletched DFT code, the most important simplifications are listed below
 * Restricted Kohn-Sham DFT only, no open-shell systems
@@ -44,3 +44,17 @@ To classify the shortcomings from a fully-fletched DFT code, the most important 
 * Gamma-point only, no band paths
 * Steepest descent only, no sophisticated minimizations
 * Random starting guess only, no calculated guess of the density
+
+## Citation
+
+A supplementary paper for [eminus](https://gitlab.com/wangenau/eminus) is available on [arXiv](https://arxiv.org/abs/2410.19438). The following BibTeX key can be used
+
+```terminal
+@Misc{Schulze2021,
+  author    = {Schulze, Wanja T. and Schwalbe, Sebastian and Trepte, Kai and Gr{\"a}fe, Stefanie},
+  title     = {eminus -- Pythonic electronic structure theory},
+  year      = {2024},
+  doi       = {10.48550/arXiv.2410.19438},
+  publisher = {arXiv},
+}
+```
