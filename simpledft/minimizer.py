@@ -1,4 +1,4 @@
-from .dft import get_grad, get_n_total, orth, solve_poisson
+from .dft import get_grad, get_n_total, get_phi, orth
 from .energies import get_E
 from .xc import lda_c_chachiyo, lda_x
 
@@ -7,7 +7,7 @@ def scf_step(scf):
     """Perform one SCF step for a DFT calculation."""
     scf.Y = orth(scf.atoms, scf.op, scf.W)
     scf.n = get_n_total(scf.atoms, scf.op, scf.Y)
-    scf.phi = solve_poisson(scf.atoms, scf.op, scf.n)
+    scf.phi = get_phi(scf.atoms, scf.op, scf.n)
     x, c = lda_x(scf.n), lda_c_chachiyo(scf.n)
     scf.exc = x[0] + c[0]
     scf.vxc = x[1] + c[1]

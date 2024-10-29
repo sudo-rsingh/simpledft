@@ -3,7 +3,7 @@ import numpy as np
 from .utils import sqrtm
 
 
-def solve_poisson(atoms, op, n):
+def get_phi(atoms, op, n):
     """Solve the Poisson equation.
     Thesis: Eq. 2.48
     """
