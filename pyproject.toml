@@ -7,7 +7,7 @@ include = ["simpledft*"]
 
 [project]
 name = "simpledft"
-version = "2.5"
+version = "3.0"
 dependencies = ["numpy>=1.10"]
 requires-python = ">=3.5"
 authors = [{name = "Wanja Timm Schulze", email = "wangenau@protonmail.com"}]
