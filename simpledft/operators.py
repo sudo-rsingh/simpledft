@@ -2,7 +2,7 @@ import numpy as np
 
 
 class PWBasis:
-    '''Basis-set dependent operators for plane waves (PW).'''
+    """Basis-set dependent operators for plane waves (PW)."""
 
     def __init__(self, atoms):
         self.atoms = atoms
@@ -30,17 +30,17 @@ class PWBasis:
 
 
 def O(atoms, W):
-    '''Overlap operator.
+    """Overlap operator.
     Thesis: List. 3.9
-    '''
+    """
     return atoms.Omega * W
 
 
 def L(atoms, W):
-    '''Laplacian operator.
+    """Laplacian operator.
     Thesis: Eq. 3.10
             List. 3.11
-    '''
+    """
     if len(W) == len(atoms.G2c):
         G2 = atoms.G2c[:, None]
     else:
@@ -49,11 +49,11 @@ def L(atoms, W):
 
 
 def Linv(atoms, W):
-    '''Inverse Laplacian operator.
+    """Inverse Laplacian operator.
     Thesis: List. 3.12
-    '''
+    """
     out = np.empty_like(W, dtype=complex)
-    with np.errstate(divide='ignore', invalid='ignore'):
+    with np.errstate(divide="ignore", invalid="ignore"):
         if W.ndim == 1:
             out = W / atoms.G2 / -atoms.Omega
             out[0] = 0
@@ -65,10 +65,10 @@ def Linv(atoms, W):
 
 
 def I(atoms, W):
-    '''Backwards transformation from reciprocal space to real-space.
+    """Backwards transformation from reciprocal space to real-space.
     Thesis: Eq. 3.11
             List. 3.13
-    '''
+    """
     n = np.prod(atoms.s)
     if len(W) == len(atoms.G2):
         Wfft = W
@@ -89,10 +89,10 @@ def I(atoms, W):
 
 
 def J(atoms, W):
-    '''Forward transformation from real-space to reciprocal space.
+    """Forward transformation from real-space to reciprocal space.
     Thesis: Eq. 3.12
             List. 3.14
-    '''
+    """
     n = np.prod(atoms.s)
     if W.ndim == 1:
         Wfft = W.reshape(atoms.s)
@@ -104,10 +104,10 @@ def J(atoms, W):
 
 
 def Idag(atoms, W):
-    '''Conjugated backwards transformation from real-space to reciprocal space.
+    """Conjugated backwards transformation from real-space to reciprocal space.
     Thesis: Eq. 3.13
             List. 3.15
-    '''
+    """
     n = np.prod(atoms.s)
     F = J(atoms, W)
     F = F[atoms.active]
@@ -115,10 +115,10 @@ def Idag(atoms, W):
 
 
 def Jdag(atoms, W):
-    '''Conjugated forward transformation from reciprocal space to real-space.
+    """Conjugated forward transformation from reciprocal space to real-space.
     Thesis: Eq. 3.14
             List. 3.16
-    '''
+    """
     n = np.prod(atoms.s)
     Finv = I(atoms, W)
     return Finv / n

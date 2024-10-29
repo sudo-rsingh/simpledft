@@ -2,13 +2,13 @@ import numpy as np
 
 
 def sqrtm(A):
-    '''Calculate the matrix square root of A.'''
+    """Calculate the matrix square root of A."""
     evals, evecs = np.linalg.eig(A)
     return evecs @ np.diag(np.sqrt(evals)) @ np.linalg.inv(evecs)
 
 
 def pseudo_uniform(size, seed=1234):
-    '''Lehmer random number generator, follwoing MINSTD.'''
+    """Lehmer random number generator, follwoing MINSTD."""
     U = np.zeros(size, dtype=complex)
     mult = 48271
     mod = (2**31) - 1
