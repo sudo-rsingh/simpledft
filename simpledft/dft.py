@@ -3,7 +3,7 @@ import numpy as np
 from .utils import sqrtm
 
 
-def get_phi(atoms, op, n):
+def get_phi(op, n):
     """Solve the Poisson equation.
     Thesis: Eq. 2.48
     """
@@ -20,7 +20,7 @@ def get_n_total(atoms, op, Y):
     return np.sum(n, axis=1)
 
 
-def orth(atoms, op, W):
+def orth(op, W):
     """Orthogonalize coefficient matrix W.
     Thesis: Eq. 2.34 ff.
     """
@@ -28,13 +28,13 @@ def orth(atoms, op, W):
     return W @ np.linalg.inv(U)
 
 
-def get_grad(atoms, op, W, Y, n, phi, vxc, Vreciproc):
+def get_grad(atoms, op, W, phi, vxc, Vreciproc):
     """Calculate the energy gradient with respect to W.
     Thesis: Eq. 2.43
             List. 3.24
     """
     F = np.diag(atoms.f)
-    HW = H(atoms, op, W, Y, n, phi, vxc, Vreciproc)
+    HW = H(op, W, phi, vxc, Vreciproc)
     WHW = W.conj().T @ HW
     OW = op.O(W)
     U = W.conj().T @ OW
@@ -44,7 +44,7 @@ def get_grad(atoms, op, W, Y, n, phi, vxc, Vreciproc):
     return (HW - (OW @ invU) @ WHW) @ (U12 @ F @ U12) + OW @ (U12 @ Q(Ht @ F - F @ Ht, U))
 
 
-def H(atoms, op, W, Y, n, phi, vxc, Vreciproc):
+def H(op, W, phi, vxc, Vreciproc):
     """Left-hand side of the eigenvalue equation.
     Thesis: Eq. 2.45 ff.
             List. 3.26

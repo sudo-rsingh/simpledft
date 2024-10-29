@@ -67,7 +67,7 @@ class Atoms:
         self.G = G
         G2 = np.linalg.norm(G, axis=1) ** 2
         self.G2 = G2
-        active = np.nonzero(G2 <= 2 * self.ecut)
+        active = np.nonzero(2 * self.ecut >= G2)
         self.active = active
         self.G2c = G2[active]
         self.Sf = np.sum(np.exp(-1j * self.G @ self.X.T), axis=1)

@@ -25,4 +25,4 @@ class SCF:
         Thesis: List. 3.18
         """
         W = pseudo_uniform((len(self.atoms.G2c), self.atoms.Nstate), seed)
-        self.W = orth(self.atoms, self.op, W)
+        self.W = orth(self.op, W)
