@@ -4,9 +4,9 @@ import numpy as np
 class Atoms:
     """Atoms object that holds all system and cell parameters."""
 
-    def __init__(self, atom, X, a, ecut, Z, s, f):
+    def __init__(self, atom, pos, a, ecut, Z, s, f):
         self.atom = atom
-        self.X = X
+        self.pos = pos
         self.a = a
         self.ecut = ecut
         self.Z = Z
@@ -46,7 +46,7 @@ class Atoms:
         """
         self.Natoms = len(self.atom)
         self.Nstate = len(self.f)
-        self.X = np.atleast_2d(self.X)
+        self.pos = np.atleast_2d(self.pos)
         self.Z = np.asarray(self.Z)
 
         R = self.a * np.eye(3)
@@ -70,4 +70,4 @@ class Atoms:
         active = np.nonzero(2 * self.ecut >= G2)
         self.active = active
         self.G2c = G2[active]
-        self.Sf = np.sum(np.exp(-1j * self.G @ self.X.T), axis=1)
+        self.Sf = np.sum(np.exp(-1j * self.G @ self.pos.T), axis=1)
