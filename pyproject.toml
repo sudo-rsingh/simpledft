@@ -18,8 +18,6 @@ classifiers = [
         "Intended Audience :: Developers",
         "Intended Audience :: Education",
         "Intended Audience :: Science/Research",
-        "License :: OSI Approved",
-        "License :: OSI Approved :: Apache Software License",
         "Programming Language :: Python",
         "Programming Language :: Python :: 3",
         "Programming Language :: Python :: 3 :: Only",
@@ -31,14 +29,11 @@ classifiers = [
 ]
 
 [project.urls]
-Documentation = "https://wangenau.gitlab.io/simpledft_pages"
-Issues = "https://gitlab.com/wangenau/simpledft/-/issues"
+documentation = "https://wangenau.gitlab.io/simpledft_pages"
+issues = "https://gitlab.com/wangenau/simpledft/-/issues"
 
 [tool.ruff]
 line-length = 110
-respect-gitignore = true
 
 [tool.ruff.lint]
-ignore = [
-    "E743",  # Ambiguous function names
-]
+ignore = ["E743"]  # Ambiguous function names
