@@ -1,6 +1,6 @@
 from .dft import orth
 from .energies import get_Eewald
-from .minimizer import sd
+from .minimizer import cg, sd
 from .operators import PWBasis
 from .potentials import coulomb
 from .utils import pseudo_uniform
@@ -15,9 +15,14 @@ class SCF:
         self.pot = coulomb(self.atoms, self.op)
         self._init_W()
 
-    def run(self, Nit=1001, etol=1e-6):
-        """Run the self-consistent field (SCF) calculation."""
+    def run(self, Nit=1001, etol=1e-6, method='sd'):
+        """Run the self-consistent field (SCF) calculation.
+
+        method : 'sd' for steepest descent, 'cg' for conjugate gradient
+        """
         self.Eewald = get_Eewald(self.atoms)
+        if method == 'cg':
+            return cg(self, Nit, etol)
         return sd(self, Nit, etol)
 
     def _init_W(self, seed=1234):
