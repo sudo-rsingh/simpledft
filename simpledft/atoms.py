@@ -1,4 +1,5 @@
 import numpy as np
+from scipy.fft import next_fast_len
 
 
 class Atoms:
@@ -16,6 +17,7 @@ class Atoms:
 
     def initialize(self):
         """Initialize and build all necessary parameters."""
+        self.s = [int(next_fast_len(n)) for n in self.s]
         M, N = self._get_index_matrices()
         self._set_cell(M)
         self._set_G(N)

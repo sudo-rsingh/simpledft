@@ -1,4 +1,5 @@
 import numpy as np
+from scipy.fft import fftn, ifftn
 
 
 class PWBasis:
@@ -81,10 +82,10 @@ def I(atoms, W):
 
     if W.ndim == 1:
         Wfft = Wfft.reshape(atoms.s)
-        Finv = np.fft.ifftn(Wfft).ravel()
+        Finv = ifftn(Wfft, workers=-1).ravel()
     else:
         Wfft = Wfft.reshape(np.append(atoms.s, atoms.Nstate))
-        Finv = np.fft.ifftn(Wfft, axes=(0, 1, 2)).reshape((n, atoms.Nstate))
+        Finv = ifftn(Wfft, axes=(0, 1, 2), workers=-1).reshape((n, atoms.Nstate))
     return Finv * n
 
 
@@ -96,10 +97,10 @@ def J(atoms, W):
     n = np.prod(atoms.s)
     if W.ndim == 1:
         Wfft = W.reshape(atoms.s)
-        F = np.fft.fftn(Wfft).ravel()
+        F = fftn(Wfft, workers=-1).ravel()
     else:
         Wfft = W.reshape(np.append(atoms.s, atoms.Nstate))
-        F = np.fft.fftn(Wfft, axes=(0, 1, 2)).reshape((n, atoms.Nstate))
+        F = fftn(Wfft, axes=(0, 1, 2), workers=-1).reshape((n, atoms.Nstate))
     return F / n
 
 

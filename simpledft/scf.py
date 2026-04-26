@@ -15,16 +15,17 @@ class SCF:
         self.pot = coulomb(self.atoms, self.op)
         self._init_W()
 
-    def run(self, Nit=1001, etol=1e-6, method='sd', precondition=True, line_search='grad'):
+    def run(self, Nit=1001, etol=1e-6, method='sd', precondition=True, line_search='grad', beta_formula='fr'):
         """Run the self-consistent field (SCF) calculation.
 
-        method      : 'sd' for steepest descent, 'cg' for conjugate gradient
-        precondition: apply kinetic energy preconditioning (CG only)
-        line_search : 'grad' (1 energy eval) or 'two_point' (2 energy evals) (CG only)
+        method       : 'sd' for steepest descent, 'cg' for conjugate gradient
+        precondition : apply kinetic energy preconditioning (CG only)
+        line_search  : 'grad' (1 energy eval) or 'two_point' (2 energy evals) (CG only)
+        beta_formula : 'fr' for Fletcher-Reeves, 'pr' for Polak-Ribiere (CG only)
         """
         self.Eewald = get_Eewald(self.atoms)
         if method == 'cg':
-            return cg(self, Nit, etol, precondition=precondition, line_search=line_search)
+            return cg(self, Nit, etol, precondition=precondition, line_search=line_search, beta_formula=beta_formula)
         return sd(self, Nit, etol)
 
     def _init_W(self, seed=1234):

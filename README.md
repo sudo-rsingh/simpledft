@@ -39,13 +39,15 @@ python examples.py
 
 Benchmark on H2 (CELL=16 Bohr, ECUT=16 Ha, GRID=60³), convergence threshold 1e-6 Ha.
 
-| Method                            | Iterations | Wall time | Energy (Ha) |
-| --------------------------------- | ---------: | --------: | ----------: |
-| SD                                | 169        | 12.4 s    | −1.113968   |
-| CG (precond=False, ls=two_point)  | 46         | 7.8 s     | −1.113984   |
-| CG (precond=True,  ls=two_point)  | 36         | 6.3 s     | −1.113985   |
-| CG (precond=False, ls=grad)       | 31         | 3.9 s     | −1.113985   |
-| CG (precond=True,  ls=grad)       | 24         | 2.9 s     | −1.113985   |
+| Method                                          | Iterations | Wall time | Energy (Ha) |
+| ----------------------------------------------- | ---------: | --------: | ----------: |
+| SD                                              | 169        | 12.3 s    | −1.113968   |
+| CG (precond=False, ls=two_point, beta=fr)       | 46         | 7.7 s     | −1.113984   |
+| CG (precond=True,  ls=two_point, beta=fr)       | 36         | 6.0 s     | −1.113985   |
+| CG (precond=False, ls=grad,      beta=fr)       | 31         | 3.8 s     | −1.113985   |
+| CG (precond=True,  ls=grad,      beta=fr)       | 24         | 2.9 s     | −1.113985   |
+| CG (precond=False, ls=grad,      beta=pr)       | 29         | 3.5 s     | −1.113985   |
+| CG (precond=True,  ls=grad,      beta=pr)       | 22         | 2.7 s     | −1.113986   |
 
 Use `SCF(atoms).run(method='cg')` to select the conjugate gradient optimizer.
 

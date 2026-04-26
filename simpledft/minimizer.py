@@ -21,10 +21,9 @@ def _energy_at(scf, W):
     return scf_step(scf)
 
 
-def _precondition(atoms, g):
-    """Kinetic energy preconditioning: scale gradient by 1/(1 + G²/(2*Ecut))."""
-    K = 1.0 / (1.0 + atoms.G2c[:, None] / (2.0 * atoms.ecut))
-    return K * g
+def _build_K(atoms):
+    """Build the kinetic energy preconditioner matrix (constant throughout a run)."""
+    return 1.0 / (1.0 + atoms.G2c[:, None] / (2.0 * atoms.ecut))
 
 
 def _line_search_grad(E, g, d, alpha0, W0, scf):
@@ -48,15 +47,17 @@ def _line_search_two_point(E, d, alpha0, W0, scf):
     return alpha0 if E1 <= E2 else 2 * alpha0
 
 
-def cg(scf, Nit, etol=1e-6, alpha0=1e-4, precondition=True, line_search='grad'):
-    """Fletcher-Reeves conjugate gradient with quadratic line search.
+def cg(scf, Nit, etol=1e-6, alpha0=1e-4, precondition=True, line_search='grad', beta_formula='fr'):
+    """Conjugate gradient with quadratic line search.
 
-    line_search : 'grad' uses the directional derivative (1 energy eval per step),
-                  'two_point' uses two energy evaluations.
+    beta_formula : 'fr' for Fletcher-Reeves, 'pr' for Polak-Ribiere (auto-resets when beta < 0)
+    line_search  : 'grad' uses the directional derivative (1 energy eval per step),
+                   'two_point' uses two energy evaluations.
     """
     Elist = []
     g_eff_prev = None
     d = None
+    K = _build_K(scf.atoms) if precondition else None
 
     for i in range(Nit):
         E = scf_step(scf)
@@ -67,13 +68,17 @@ def cg(scf, Nit, etol=1e-6, alpha0=1e-4, precondition=True, line_search='grad'):
             return E
 
         g = get_grad(scf.atoms, scf.op, scf.W, scf.phi, scf.vxc, scf.pot)
-        g_eff = _precondition(scf.atoms, g) if precondition else g
+        g_eff = K * g if precondition else g
 
         if g_eff_prev is None or d is None:
             d = -g_eff
         else:
-            beta_fr = np.linalg.norm(g_eff) ** 2 / np.linalg.norm(g_eff_prev) ** 2
-            d = -g_eff + beta_fr * d
+            denom = np.linalg.norm(g_eff_prev) ** 2
+            if beta_formula == 'pr':
+                beta = max(0.0, float(np.real(np.sum(g_eff.conj() * (g_eff - g_eff_prev)))) / denom)
+            else:
+                beta = np.linalg.norm(g_eff) ** 2 / denom
+            d = -g_eff + beta * d
 
         W0 = scf.W.copy()
         if line_search == 'two_point':
