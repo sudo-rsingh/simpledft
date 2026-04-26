@@ -21,10 +21,41 @@ def _energy_at(scf, W):
     return scf_step(scf)
 
 
-def cg(scf, Nit, etol=1e-6, alpha0=1e-4):
-    """Fletcher-Reeves conjugate gradient with quadratic line search."""
+def _precondition(atoms, g):
+    """Kinetic energy preconditioning: scale gradient by 1/(1 + G²/(2*Ecut))."""
+    K = 1.0 / (1.0 + atoms.G2c[:, None] / (2.0 * atoms.ecut))
+    return K * g
+
+
+def _line_search_grad(E, g, d, alpha0, W0, scf):
+    """Quadratic line search using the directional derivative (1 energy evaluation)."""
+    slope = 2.0 * float(np.real(np.sum(np.conj(g) * d)))
+    E1 = _energy_at(scf, W0 + alpha0 * d)
+    c_fit = (E1 - E - slope * alpha0) / (alpha0 ** 2)
+    if c_fit > 0:
+        return float(np.clip(-slope / (2 * c_fit), 0.1 * alpha0, 10 * alpha0))
+    return alpha0
+
+
+def _line_search_two_point(E, d, alpha0, W0, scf):
+    """Quadratic line search using two energy evaluations."""
+    E1 = _energy_at(scf, W0 + alpha0 * d)
+    E2 = _energy_at(scf, W0 + 2 * alpha0 * d)
+    c_fit = (E2 - 2 * E1 + E) / (2 * alpha0 ** 2)
+    b_fit = (E1 - E - c_fit * alpha0 ** 2) / alpha0
+    if c_fit > 0:
+        return float(np.clip(-b_fit / (2 * c_fit), 0.1 * alpha0, 10 * alpha0))
+    return alpha0 if E1 <= E2 else 2 * alpha0
+
+
+def cg(scf, Nit, etol=1e-6, alpha0=1e-4, precondition=True, line_search='grad'):
+    """Fletcher-Reeves conjugate gradient with quadratic line search.
+
+    line_search : 'grad' uses the directional derivative (1 energy eval per step),
+                  'two_point' uses two energy evaluations.
+    """
     Elist = []
-    g_prev = None
+    g_eff_prev = None
     d = None
 
     for i in range(Nit):
@@ -36,27 +67,22 @@ def cg(scf, Nit, etol=1e-6, alpha0=1e-4):
             return E
 
         g = get_grad(scf.atoms, scf.op, scf.W, scf.phi, scf.vxc, scf.pot)
+        g_eff = _precondition(scf.atoms, g) if precondition else g
 
-        if g_prev is None or d is None:
-            d = -g
+        if g_eff_prev is None or d is None:
+            d = -g_eff
         else:
-            beta_fr = np.linalg.norm(g) ** 2 / np.linalg.norm(g_prev) ** 2
-            d = -g + beta_fr * d
+            beta_fr = np.linalg.norm(g_eff) ** 2 / np.linalg.norm(g_eff_prev) ** 2
+            d = -g_eff + beta_fr * d
 
         W0 = scf.W.copy()
-        E1 = _energy_at(scf, W0 + alpha0 * d)
-        E2 = _energy_at(scf, W0 + 2 * alpha0 * d)
-
-        # Fit E(a) = E + b*a + c*a^2 and find minimum
-        c_fit = (E2 - 2 * E1 + E) / (2 * alpha0 ** 2)
-        b_fit = (E1 - E - c_fit * alpha0 ** 2) / alpha0
-        if c_fit > 0:
-            alpha = float(np.clip(-b_fit / (2 * c_fit), 0.1 * alpha0, 10 * alpha0))
+        if line_search == 'two_point':
+            alpha = _line_search_two_point(E, d, alpha0, W0, scf)
         else:
-            alpha = alpha0 if E1 <= E2 else 2 * alpha0
+            alpha = _line_search_grad(E, g, d, alpha0, W0, scf)
 
         scf.W = W0 + alpha * d
-        g_prev = g
+        g_eff_prev = g_eff
 
     print("\nSCF not converged!")
     return scf_step(scf)

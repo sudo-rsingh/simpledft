@@ -35,6 +35,20 @@ Example calculations, i.e., the H atom, He atom, and H2 molecule can be executed
 python examples.py
 ```
 
+## Optimizer performance
+
+Benchmark on H2 (CELL=16 Bohr, ECUT=16 Ha, GRID=60³), convergence threshold 1e-6 Ha.
+
+| Method                            | Iterations | Wall time | Energy (Ha) |
+| --------------------------------- | ---------: | --------: | ----------: |
+| SD                                | 169        | 12.4 s    | −1.113968   |
+| CG (precond=False, ls=two_point)  | 46         | 7.8 s     | −1.113984   |
+| CG (precond=True,  ls=two_point)  | 36         | 6.3 s     | −1.113985   |
+| CG (precond=False, ls=grad)       | 31         | 3.9 s     | −1.113985   |
+| CG (precond=True,  ls=grad)       | 24         | 2.9 s     | −1.113985   |
+
+Use `SCF(atoms).run(method='cg')` to select the conjugate gradient optimizer.
+
 ## Simplifications
 This code is about implementing plane wave DFT as simple as possible, while still being general.
 To classify the shortcomings from a fully-fletched DFT code, the most important simplifications are listed below
@@ -42,7 +56,7 @@ To classify the shortcomings from a fully-fletched DFT code, the most important 
 * LDA only, no functionals using gradients
 * All-electron Coulomb potential, no pseudopotentials to only treat valence electrons
 * Gamma-point only, no band paths
-* Steepest descent only, no sophisticated minimizations
+* Steepest descent and conjugate gradient minimizations
 
 ## Citation
 
